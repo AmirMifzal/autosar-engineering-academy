@@ -1,0 +1,25 @@
+{
+  "name": "AUTOSAR Engineering Academy",
+  "short_name": "AUTOSAR",
+  "description": "Interactive Classic Platform lessons and vehicle networking labs",
+  "id": "/autosar-engineering-academy/",
+  "start_url": "/autosar-engineering-academy/",
+  "scope": "/autosar-engineering-academy/",
+  "display": "standalone",
+  "theme_color": "#00873E",
+  "background_color": "#F8F9FA",
+  "icons": [
+    {
+      "src": "/autosar-engineering-academy/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/autosar-engineering-academy/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

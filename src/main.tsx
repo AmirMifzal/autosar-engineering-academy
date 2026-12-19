@@ -1,3 +1,5 @@
+import { ObdPanel } from "./ObdPanel";
+import { useObd, disconnect } from "./obdStore";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -383,7 +385,14 @@ function App() {
     },
     [modal],
   );
-  const live = [0, 1, 2, 4, 5].includes(page);
+  const obdSource = useObd((s) => s.source);
+  const vehicleLab = [2, 4, 15].includes(page);
+  const linked = vehicleLab && !!obdSource;
+  useEffect(() => {
+    if (!vehicleLab && obdSource)
+      disconnect("OBD session closed on leaving vehicle labs.");
+  }, [vehicleLab, obdSource]);
+  const live = !linked && [0, 1, 2, 4, 5].includes(page);
   const ticking = useLab(playing) && live;
   useEffect(() => {
     if (!ticking) return;
@@ -392,7 +401,12 @@ function App() {
     const update = () => {
       const a = useLab.getState(),
         now = performance.now();
-      if (playing(a) && a.page === page && !document.hidden) {
+      if (
+        playing(a) &&
+        a.page === page &&
+        !document.hidden &&
+        !(useObd.getState().source && [2, 4].includes(a.page))
+      ) {
         accum += Math.min(200, now - last) * a.speed;
         const n = Math.floor(accum / 10);
         if (n > 0) {
@@ -612,15 +626,20 @@ function App() {
             </div>
           )}
           {mission >= 0 && <MissionBanner key={mission} />}
-          <Content
-            page={page}
-            key={
-              page + "-" + mission + "-" + ([2, 4].includes(page) ? epoch : 0)
-            }
-          />
+          {vehicleLab && (
+            <ObdPanel key={obdSource ?? "idle"} monitor={page === 2} />
+          )}
+          {!linked && (
+            <Content
+              page={page}
+              key={
+                page + "-" + mission + "-" + ([2, 4].includes(page) ? epoch : 0)
+              }
+            />
+          )}
           <footer>
-            AUTOSAR Engineering Academy · R21-11 · Educational models only ·
-            Local browser storage
+            AUTOSAR Engineering Academy · R21-11 · Educational labs · Optional
+            OBD-II · Local browser storage
           </footer>
         </main>
         {mobile && <MobileBar page={page} more={() => D(true)} />}

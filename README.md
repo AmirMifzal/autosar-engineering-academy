@@ -6,9 +6,21 @@
 
 The main branch holds the source. GitHub Pages serves the root of gh-pages. Run `pnpm build` then `pnpm test` and publish the contents of `dist` to that branch. `src/site.json` sets the Pages base for Vite, the manifest, and the service worker. Change it if you rename the repository. Run `node tests/pages.mjs` for a scoped offline and WebGL recovery test. Set `PAGES_TEST_URL` to the full site URL with a trailing slash to test the deployment.
 
+## OBD-II lab
+
+Open Diagnostics, CAN monitor or Virtual vehicle. Demo Mode uses generated ELM327 replies and resets its sample faults each time you connect. To try a compatible BLE adapter on a parked vehicle, open the HTTPS site in Android Chrome or a desktop Chromium browser with Web Bluetooth enabled. Choose Connect Vehicle (BLE) and select the adapter. Bluetooth Classic serial and Wi-Fi dongles are outside this interface. Use Demo Mode if the Bluetooth API is unavailable.
+
+The console shows the newest 160 Tx/Rx entries in memory. It does not upload or persist vehicle data. Polling pauses in hidden tabs. Leaving the three linked workspaces or closing the page ends the session. Disconnect to resume the independent simulator. Never interact with the app while driving.
+
+The transport discovers FFF0, 18F0 and Nordic UART services, waits for notifications, then sends ATZ, ATE0, ATL0 and ATSP0. The parser expects headers off and normal ELM formatting. It displays the first matching Mode 01 response and aggregates Mode 03 codes without attributing them to a particular ECU. Unknown PIDs show a dash. A timeout closes the session so late bytes cannot be read as the next reply. A BLE connection only confirms adapter access. Vehicle support varies.
+
+Mode 04 is never polled. Its confirmation dialog authorizes a single request to the selected source. On a vehicle, this can erase emissions codes and freeze frames and reset readiness monitors. Follow the vehicle service instructions, record the fault data first and avoid clearing faults for practice. Use Demo Mode for learning.
+
+The depicted Classic CAN receive sequence is illustrative. CanTp delivers to PduR after transport handling. DCM may consult DEM. The browser only sees the adapter's diagnostic payloads. See the [ELM327 datasheet](https://elg-corporate.com/uploads/2019/12/ELM327DS.pdf), [AUTOSAR R21-11 DCM](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf), [PDU Router](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_PDURouter.pdf) and [Chrome Web Bluetooth guide](https://developer.chrome.com/docs/capabilities/bluetooth). The tests use a mock GATT server and demo frames. Physical adapter validation is still needed.
+
 ## Offline file
 
-Open **dist/index.html** directly in Edge or Chrome. The single file includes the images, fonts, data, simulations and previous Foundations lesson. Public reference links need an internet connection. There is no vehicle, hardware, account or cloud connection.
+Open **dist/index.html** directly in Edge or Chrome. The single file includes the images, fonts, data, simulations and previous Foundations lesson. Public reference links need an internet connection. The simulator works without a vehicle or account. Use the HTTPS site for optional Bluetooth access.
 
 Use the moon or sun in the top bar to switch between the default light theme and night mode. Each browser remembers its choice.
 

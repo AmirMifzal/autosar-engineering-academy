@@ -46,6 +46,7 @@ export function disposeScene(scene: T.Scene) {
   const resources = new Set<T.Material | T.BufferGeometry>();
   scene.traverse((o) => {
     if (o instanceof T.Mesh || o instanceof T.Line || o instanceof T.Sprite) {
+      if (o instanceof T.InstancedMesh) o.dispose();
       resources.add(o.geometry);
       resources.add(o.material);
     }

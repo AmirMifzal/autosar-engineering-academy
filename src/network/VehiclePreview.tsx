@@ -1,3 +1,4 @@
+import type { Telemetry } from "../obdService";
 import { monitorCanvas, pixelRatio } from "./lifecycle";
 import "./poster.css";
 import { memo, useEffect, useRef, useState } from "react";
@@ -12,6 +13,7 @@ import "./preview.css";
 type View = "dashboard" | "lighting" | "drive" | "foundations";
 type Props = {
   view: View;
+  telemetry?: Telemetry;
   lamp?: boolean;
   brake?: boolean;
   pins?: boolean;
@@ -91,6 +93,57 @@ function lampEffects(car: T.Group) {
   return { front, rear, map };
 }
 
+// Update on each PID sample. The preview stays idle between replies.
+function instruments(car: T.Group) {
+  const group = new T.Group();
+  car.add(group);
+  group.visible = false;
+  const engine = new T.Mesh(
+    new T.SphereGeometry(0.42, 18, 12),
+    new T.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0.56,
+      depthWrite: false,
+    }),
+  );
+  engine.position.set(-1.62, 0.75, 0);
+  engine.renderOrder = 5;
+  group.add(engine);
+  const rings = new T.InstancedMesh(
+    new T.TorusGeometry(0.3, 0.031, 7, 32),
+    new T.MeshBasicMaterial({
+      color: 0x00c98c,
+      transparent: true,
+      depthWrite: false,
+    }),
+    4,
+  );
+  let i = 0;
+  for (const x of [-1.68, 1.68])
+    for (const z of [-1.15, 1.15])
+      rings.setMatrixAt(i++, new T.Matrix4().makeTranslation(x, 0.395, z));
+  rings.renderOrder = 5;
+  group.add(rings);
+  let angle = 0;
+  return (values?: Telemetry) => {
+    group.visible = !!values;
+    if (!values) return;
+    const rpm = values["010C"] ?? 0,
+      speed = values["010D"] ?? 0;
+    angle += 0.8;
+    const pulse = 1 + Math.sin(angle) * 0.18;
+    engine.visible =
+      values["010C"] !== undefined || values["0105"] !== undefined;
+    engine.scale.setScalar(0.7 + Math.min(1, rpm / 4500) * pulse);
+    engine.material.color.setHSL(
+      0.55 * (1 - T.MathUtils.clamp(((values["0105"] ?? 40) - 40) / 70, 0, 1)),
+      0.91,
+      0.55,
+    );
+    rings.visible = speed > 0;
+    rings.material.opacity = Math.min(1, 0.24 + speed / 120) * pulse;
+  };
+}
 function createPreview(
   host: HTMLDivElement,
   view: View,
@@ -123,6 +176,7 @@ function createPreview(
       pair[1].opacity = 0.18;
     }
   }
+  const signals = view === "drive" ? instruments(car) : null;
   const lamps = lampEffects(car);
   const camera = new T.OrthographicCamera(-3, 3, 2, -2, 0.1, 60);
   const initial =
@@ -222,7 +276,11 @@ function createPreview(
       angle = delta === undefined ? initial : angle + delta;
       redraw();
     },
-    update(lamp: boolean, brake: boolean) {
+    update(lamp: boolean, brake: boolean, values?: Telemetry) {
+      if (signals) {
+        fade(values ? 37 : 0);
+        signals(values);
+      }
       lamps.front.visible = lamp;
       lamps.rear.visible = brake;
       redraw();
@@ -248,6 +306,7 @@ export const VehiclePreview = memo(function VehiclePreview({
   brake = false,
   pins = true,
   nav,
+  telemetry,
 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const preview = useRef<ReturnType<typeof createPreview>>(undefined);
@@ -270,7 +329,10 @@ export const VehiclePreview = memo(function VehiclePreview({
       preview.current = undefined;
     };
   }, [view, markers, failed]);
-  useEffect(() => preview.current?.update(lamp, brake), [view, lamp, brake]);
+  useEffect(
+    () => preview.current?.update(lamp, brake, telemetry),
+    [view, lamp, brake, telemetry],
+  );
   const hint =
     "Drag to rotate. Use the arrow keys to turn. Double-click or press Home to reset.";
   return (

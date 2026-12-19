@@ -1,0 +1,256 @@
+.obd {
+  overflow: hidden;
+  min-width: 0;
+}
+.obdBar,
+.obdTools,
+.obd h2,
+.obdCodes,
+.obdTrace,
+.obdTrace div,
+.obdLog summary,
+.obdConfirm label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.obdBar {
+  padding: 14px 18px;
+  justify-content: space-between;
+}
+.obd h2 {
+  font-size: 17px;
+  color: var(--brand);
+}
+.obd h2 small,
+.obdStats small {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 550;
+}
+.obd button,
+.obdConfirm button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 22px;
+  padding: 8px 14px;
+  justify-content: center;
+  white-space: normal;
+}
+.obdDanger {
+  background: var(--red);
+  color: var(--on-action);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+}
+.obd button:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+.obd p,
+.obdLearn a,
+.obdConfirm p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 0;
+}
+.obd .obdHint {
+  padding: 0 18px 14px;
+}
+.obdBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+.obdSide,
+.obdLearn {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.obdLearn {
+  background: var(--bg);
+}
+.obd .obdLearn h3 {
+  padding: 0;
+  border: 0;
+  font-size: 15px;
+}
+.obdLearn a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.obdTrace,
+.obdTrace div {
+  gap: 5px;
+}
+.obdTrace code {
+  padding: 6px 7px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 12px;
+}
+.obdTrace svg {
+  width: 13px;
+}
+.obdStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.obdStats > div {
+  padding: 11px;
+  background: var(--dim);
+  border-radius: 7px;
+}
+.obdStats b {
+  display: block;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.obdCodes {
+  color: var(--ink);
+  border-left: 4px solid var(--red);
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.obdCodes svg,
+.obdConfirm h3 svg {
+  color: var(--red);
+}
+.obdLog {
+  border-top: 1px solid var(--line);
+}
+.obdLog summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 10px 18px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 650;
+}
+.obdLog summary::after {
+  content: "+";
+  margin-left: auto;
+}
+.obdLog[open] summary::after {
+  content: "−";
+}
+.obdLog > div {
+  background: #131d22;
+  color: white;
+  height: 206px;
+  overflow: auto;
+  overflow-anchor: none;
+  padding: 6px 16px;
+  font-size: 12px;
+}
+.obdLog > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid #344348;
+}
+.obdLog code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #b4ebd0;
+}
+.obdLog span {
+  overflow-wrap: anywhere;
+}
+.obdConfirm {
+  margin: auto;
+  padding: 22px;
+  color: var(--ink);
+  background: var(--panel);
+  width: min(440px, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: 90svh;
+  overflow: auto;
+}
+.obdConfirm::backdrop {
+  background: #071118aa;
+}
+.obdConfirm form {
+  display: grid;
+  gap: 18px;
+}
+.obdConfirm label {
+  flex-wrap: nowrap;
+  font-size: 14px;
+  min-height: 44px;
+}
+.obdConfirm input {
+  width: 22px;
+  min-width: 22px;
+  accent-color: var(--brand);
+}
+@media (max-width: 1050px) {
+  .obdBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .obdBar,
+  .obdSide,
+  .obdLearn {
+    padding: 14px;
+  }
+  .obdTools {
+    width: 100%;
+  }
+  .obdTools button {
+    flex: 1 1 auto;
+  }
+  .obdStats > div {
+    padding: 8px;
+  }
+  .obd .obdHint {
+    padding-inline: 14px;
+  }
+}
+
+.obdStats b small {
+  display: inline;
+}
+.obd h2 .obdConnected {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 18px;
+  background: var(--green);
+  color: var(--on-action);
+}
+.obdLearn .obdLog {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.obdLog summary {
+  padding: 8px 12px;
+  gap: 6px;
+}
+.obdLog > div {
+  height: 245px;
+}
+.obdLog code {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 500px) {
+  .obdLog summary {
+    font-size: 11px;
+  }
+  .obdLog > div {
+    padding-inline: 10px;
+  }
+}

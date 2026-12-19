@@ -8,9 +8,17 @@ import {
   LockKeyhole,
   CirclePlay,
   ArrowRight,
+  Info,
 } from "lucide-react";
 import { bluetooth, pids, type PID } from "./obdService";
-import { connect, disconnect, pause, request, useObd } from "./obdStore";
+import {
+  connect,
+  disconnect,
+  pause,
+  request,
+  setTraceMode,
+  useObd,
+} from "./obdStore";
 import { VehiclePreview } from "./network/VehiclePreview";
 import "./obd.css";
 
@@ -59,18 +67,47 @@ function Confirm({ close }: { close: () => void }) {
   );
 }
 
-const trace = ["CanDrv", "CanIf", "CanTp", "PduR", "DCM", "DEM"];
+const mode01Trace = [
+  { name: "CanDrv", highlight: false },
+  { name: "CanIf", highlight: false },
+  { name: "CanTp (Single Frame)", highlight: true },
+  { name: "PduR", highlight: false },
+  { name: "DCM", highlight: false },
+  { name: "RTE / SWC Data Provider", highlight: true },
+];
+const mode03Trace = [
+  { name: "CanDrv", highlight: false },
+  { name: "CanIf", highlight: false },
+  { name: "CanTp (Reassembly)", highlight: true },
+  { name: "PduR", highlight: false },
+  { name: "DCM", highlight: false },
+  { name: "DEM", highlight: true },
+];
+function formatObdRaw(tx: boolean, raw: string) {
+  const normalized = raw.replace(/\r\n?/g, "\n").replace(/\n+$/, "").trimStart();
+  return tx ? "> " + normalized.trim() : normalized;
+}
 export const ObdPanel = memo(function ObdPanel({
   monitor,
 }: {
   monitor: boolean;
 }) {
-  const { source, values, ready, log, action, message, codes, paused } =
-    useObd();
+  const {
+    source,
+    values,
+    ready,
+    log,
+    action,
+    traceMode,
+    message,
+    codes,
+    paused,
+  } = useObd();
   const [confirm, C] = useState(false);
   const locked = !ready || paused || !!action;
   const supported = !!bluetooth();
   const live = source === "BLE";
+  const activeTrace = traceMode === "03" ? mode03Trace : mode01Trace;
   const consolePanel = (source || log.length > 0) && (
     <details open={!!source} className="obdLog">
       <summary>
@@ -79,12 +116,9 @@ export const ObdPanel = memo(function ObdPanel({
       </summary>
       <div tabIndex={0}>
         {log.map(({ tx, raw, text }, i) => (
-          <div key={log.length - i}>
-            <code>
-              {tx ? "> " : ""}
-              {raw.trim().replace(/\r\n?/g, "\n")}
-            </code>
-            <span>{text}</span>
+          <div className="obdLogRow" key={log.length - i}>
+            <code className="obdRaw">{formatObdRaw(tx, raw)}</code>
+            {text && <span className="obdDecoded">{text}</span>}
           </div>
         ))}
       </div>
@@ -149,12 +183,23 @@ export const ObdPanel = memo(function ObdPanel({
       {source && (
         <div className="obdBody">
           <div className="obdSide">
+            <div className="obdBadge obdBadgeExternal">
+              REAL / EXTERNAL · OBD-II (SAE J1979)
+            </div>
             {!monitor && <VehiclePreview view="drive" telemetry={values} />}
             <div className="obdStats">
               {(Object.keys(pids) as PID[]).map((id) => {
                 const value = values[id];
                 return (
-                  <div key={id}>
+                  <button
+                    type="button"
+                    key={id}
+                    className={
+                      "obdStatCard" + (traceMode === "01" ? " selected" : "")
+                    }
+                    title={`Show Classic AUTOSAR Mode 01 path for ${id}`}
+                    onClick={() => setTraceMode("01")}
+                  >
                     <small>
                       {pids[id].name} · {id}
                     </small>
@@ -162,15 +207,16 @@ export const ObdPanel = memo(function ObdPanel({
                       {value === undefined ? "—" : Number(value.toFixed(1))}{" "}
                       <small>{pids[id].unit}</small>
                     </b>
-                  </div>
+                  </button>
                 );
               })}
             </div>
             {!monitor && (
               <p>
-                The engine highlight pulses with RPM. Coolant shifts the tint
-                from blue to red. Wheel rings brighten with speed. Illustrative
-                scale only.
+                The engine block stays at fixed scale and glows with a pulse
+                frequency proportional to RPM while a fan indicator spins inside
+                the bay. Coolant shifts tint from blue to red. Wheel rings
+                brighten with speed. Illustrative view only.
               </p>
             )}
             <div className="obdTools">
@@ -202,24 +248,62 @@ export const ObdPanel = memo(function ObdPanel({
             </p>
             <p>
               Stay in Diagnostics, Virtual vehicle or CAN monitor to keep the
-              connection. Disconnect to return to local exercises.
+              connection. Disconnect to resume the independent simulator.
             </p>
+            {consolePanel}
           </div>
           <div className="obdLearn">
-            {consolePanel}
-            <h3>Classic R21-11 · Diagnostic request</h3>
-            <div className="obdTrace">
-              {trace.map((name, i) => (
-                <div key={name}>
-                  {i > 0 && <ArrowRight />}
-                  <code>{name}</code>
+            <div className="obdBadge obdBadgeSim">
+              CONCEPTUAL SIMULATION · Classic AUTOSAR R21-11 Mapping
+            </div>
+            <div className="obdDisclaimer" role="note">
+              <Info size={18} aria-hidden="true" />
+              <p>
+                <strong>OBD-II is NOT AUTOSAR.</strong> This external protocol
+                works on older and non-AUTOSAR cars alike. The stack diagram
+                below only illustrates how an AUTOSAR-compliant ECU would
+                process these same requests internally.
+              </p>
+            </div>
+            <div className="obdModeSwitch" role="tablist" aria-label="Service mapping">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={traceMode === "01"}
+                className={traceMode === "01" ? "active" : ""}
+                onClick={() => setTraceMode("01")}
+              >
+                Mode 01 · Live PIDs (Single Frame)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={traceMode === "03"}
+                className={traceMode === "03" ? "active" : ""}
+                onClick={() => setTraceMode("03")}
+              >
+                Mode 03 · Stored DTCs (Multi-Frame)
+              </button>
+            </div>
+            <h3>
+              {traceMode === "03"
+                ? "Classic R21-11 · Mode 03 DTC readout"
+                : "Classic R21-11 · Mode 01 live PID request"}
+            </h3>
+            <div className="obdTrace" aria-live="polite">
+              {activeTrace.map((node, i) => (
+                <div key={node.name}>
+                  {i > 0 && <ArrowRight aria-hidden="true" />}
+                  <code className={node.highlight ? "obdTraceActive" : ""}>
+                    {node.name}
+                  </code>
                 </div>
               ))}
             </div>
             <p>
-              On CAN, CanTp reassembles segmented messages before PduR delivers
-              them to DCM. DCM can query DEM for stored faults. Replies travel
-              back through the stack. This is an example ECU path.
+              {traceMode === "03"
+                ? "CanTp reassembles multi-frame messages (such as multi-DTC Mode 03 replies) before PduR delivers them to DCM. DCM queries DEM for stored fault records, then replies travel back down the stack."
+                : "CanTp passes single frames directly to PduR without segmentation, while reassembling multi-frame messages (like multi-DTC Mode 03 replies). For live Mode 01 PIDs, DCM reads current data through RTE / SWC data providers — not DEM."}
             </p>
             <p>
               OBD-II requests differ from private OEM bus frames. Typical 11-bit

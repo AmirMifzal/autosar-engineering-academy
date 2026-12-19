@@ -1,7 +1,7 @@
 import { ObdPanel } from "./ObdPanel";
 import { useObd, disconnect } from "./obdStore";
 import { createRoot } from "react-dom/client";
-import { useState, useEffect, useRef } from "react";
+import { Component, useState, useEffect, useRef, type ReactNode } from "react";
 import {
   Box,
   Menu,
@@ -37,7 +37,15 @@ import {
   X,
   CheckCircle2,
 } from "lucide-react";
-import { pages, save, useLab, missions, playing } from "./store";
+import {
+  pages,
+  pageSlugs,
+  pageFromHash,
+  save,
+  useLab,
+  missions,
+  playing,
+} from "./store";
 import Vehicle from "./Car";
 import Scope from "./Scope";
 import { Monitor, Diagnostics, Path } from "./Instruments";
@@ -56,7 +64,8 @@ import {
   lesson,
 } from "./Study";
 import inventory from "./inventory.json";
-import { levels } from "./course";
+import { levels, terms } from "./course";
+import { flows } from "./flows";
 import old from "./foundations/lab.html?raw";
 import { NetworkLab } from "./network/NetworkLab";
 import "./style.css";
@@ -180,9 +189,47 @@ function Transport() {
     </div>
   );
 }
+class ErrorBoundary extends Component<
+  { resetKey: string; onReset: () => void; children: ReactNode },
+  { error: Error | null }
+> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (this.state.error && prev.resetKey !== this.props.resetKey)
+      this.setState({ error: null });
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <section className="card errorFallback" role="alert">
+        <h2>Unable to display this workspace</h2>
+        <p>{this.state.error.message || "An unexpected error occurred."}</p>
+        <div className="actions">
+          <button
+            className="primary"
+            onClick={() => {
+              this.setState({ error: null });
+              this.props.onReset();
+            }}
+          >
+            Return to Dashboard
+          </button>
+          <button className="btn" onClick={() => location.reload()}>
+            Reload page
+          </button>
+        </div>
+      </section>
+    );
+  }
+}
 function SearchBox() {
   const { set, nav } = useLab.getState();
   const [q, Q] = useState("");
+  const [active, setActive] = useState(0);
+  const listRef = useRef<HTMLDivElement>(null);
   const options: [string, string, () => void][] = [
     ...names.map(
       (n, j) =>
@@ -211,10 +258,52 @@ function SearchBox() {
           () => void,
         ],
     ),
+    ...missions.map(
+      (m, j) =>
+        [
+          m.title + " · " + m.topic,
+          "Mission " + (j + 1),
+          () => {
+            set({ mod: "" });
+            nav(6);
+          },
+        ] as [string, string, () => void],
+    ),
+    ...flows.map(
+      (f, j) =>
+        [
+          f.name,
+          "Process",
+          () => {
+            set({ mod: "", unit: j, modal: "" });
+            nav(12);
+          },
+        ] as [string, string, () => void],
+    ),
+    ...Object.keys(terms).map(
+      (t) =>
+        [
+          t,
+          "Term",
+          () => {
+            set({ mod: "" });
+            nav(17);
+          },
+        ] as [string, string, () => void],
+    ),
   ];
+  const query = q.trim().toLowerCase();
   const found = options
-    .filter(([n]) => n.toLowerCase().includes(q.toLowerCase()))
+    .filter(([n, label]) =>
+      query ? (n + " " + label).toLowerCase().includes(query) : true,
+    )
     .slice(0, 20);
+  const safeActive = found.length ? Math.min(active, found.length - 1) : 0;
+  useEffect(() => {
+    listRef.current
+      ?.querySelector(`[data-idx="${safeActive}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [safeActive]);
   return (
     <div className="overlay" onClick={() => set({ modal: "" })}>
       <section
@@ -229,14 +318,32 @@ function SearchBox() {
           <input
             type="search"
             autoFocus
-            placeholder="Search modules, levels and labs"
+            placeholder="Search labs, lessons, modules, flows and terms"
             value={q}
             className="grow"
-            onChange={(e) => Q(e.target.value)}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="academy-search-list"
+            aria-activedescendant={
+              found.length ? "search-opt-" + safeActive : undefined
+            }
+            onChange={(e) => {
+              Q(e.target.value);
+              setActive(0);
+            }}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              if (e.nativeEvent.isComposing) return;
+              if (e.key === "ArrowDown") {
                 e.preventDefault();
-                found[0]?.[2]();
+                setActive((i) => (found.length ? (i + 1) % found.length : 0));
+              } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                setActive((i) =>
+                  found.length ? (i - 1 + found.length) % found.length : 0,
+                );
+              } else if (e.key === "Enter") {
+                e.preventDefault();
+                found[safeActive]?.[2]();
               }
             }}
           />
@@ -248,13 +355,29 @@ function SearchBox() {
             <X />
           </button>
         </div>
-        {found.map(([name, label, action]) => (
-          <button className="row" key={name + label} onClick={action}>
-            {name}
-            <span className="grow" />
-            <small>{label}</small>
-          </button>
-        ))}
+        <div
+          id="academy-search-list"
+          role="listbox"
+          aria-label="Search results"
+          ref={listRef}
+        >
+          {found.map(([name, label, action], idx) => (
+            <button
+              id={"search-opt-" + idx}
+              data-idx={idx}
+              role="option"
+              aria-selected={idx === safeActive}
+              className={"row" + (idx === safeActive ? " active" : "")}
+              key={name + label}
+              onMouseEnter={() => setActive(idx)}
+              onClick={action}
+            >
+              {name}
+              <span className="grow" />
+              <small>{label}</small>
+            </button>
+          ))}
+        </div>
         {!found.length && <p>No results.</p>}
       </section>
     </div>
@@ -386,13 +509,20 @@ function App() {
     [modal],
   );
   const obdSource = useObd((s) => s.source);
+  const [diagTab, setDiagTab] = useState<"autosar" | "obd">("autosar");
+  useEffect(() => {
+    if (mission >= 0 && page === 4) setDiagTab("autosar");
+  }, [mission, page]);
+  const isDiagObd = page === 4 && diagTab === "obd";
   const vehicleLab = [2, 4, 15].includes(page);
   const linked = vehicleLab && !!obdSource;
+  const hideSim = page === 4 ? diagTab === "obd" : linked;
+  const displayName = isDiagObd ? "Diagnostics · Live OBD-II Input" : names[page];
   useEffect(() => {
     if (!vehicleLab && obdSource)
       disconnect("OBD session closed on leaving vehicle labs.");
   }, [vehicleLab, obdSource]);
-  const live = !linked && [0, 1, 2, 4, 5].includes(page);
+  const live = !hideSim && !linked && [0, 1, 2, 4, 5].includes(page);
   const ticking = useLab(playing) && live;
   useEffect(() => {
     if (!ticking) return;
@@ -439,7 +569,7 @@ function App() {
           .querySelector<HTMLButtonElement>(".full [title^=Restore]")
           ?.click();
       }
-      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         D(false);
         set({ modal: "search" });
@@ -456,6 +586,30 @@ function App() {
       return () => clearTimeout(id);
     }
   }, [notice]);
+  useEffect(() => {
+    document.title =
+      page === 16
+        ? "AUTOSAR Engineering Academy"
+        : displayName + " · AUTOSAR Engineering Academy";
+    const slug = pageSlugs[page] ?? "dashboard";
+    const targetHash = "#" + slug;
+    if (location.hash !== targetHash && !(page === 16 && !location.hash)) {
+      try {
+        history.pushState(null, "", targetHash);
+      } catch {}
+    }
+  }, [page, displayName]);
+  useEffect(() => {
+    const onHash = () => {
+      const nextPage = pageFromHash(location.hash);
+      if (nextPage !== useLab.getState().page) {
+        set({ page: nextPage, modal: "", canRunning: false });
+        window.scrollTo(0, 0);
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   useEffect(() => {
     const surface = light ? "#F8F9FA" : "#121212";
     document
@@ -565,9 +719,9 @@ function App() {
             {mobile ? <Menu /> : <PanelLeft />}
           </button>
           <span className="crumb">
-            Classic Platform <ChevronRight />
+            {isDiagObd ? "External Input" : "Classic Platform"} <ChevronRight />
           </span>
-          <b className="currentName">{names[page]}</b>
+          <b className="currentName">{displayName}</b>
           <button
             className="compactBrand"
             onClick={() => nav(16)}
@@ -621,21 +775,57 @@ function App() {
         <main data-page={page}>
           {page !== 16 && (
             <div className="between heading">
-              <h1>{names[page]}</h1>
+              <h1>{displayName}</h1>
               {live && <Transport />}
             </div>
           )}
+          {page === 4 && (
+            <div
+              className="diagSwitch"
+              role="tablist"
+              aria-label="Diagnostics workspace mode"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={diagTab === "autosar"}
+                className={diagTab === "autosar" ? "active" : ""}
+                onClick={() => setDiagTab("autosar")}
+              >
+                AUTOSAR Lab (Exercises)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={diagTab === "obd"}
+                className={diagTab === "obd" ? "active" : ""}
+                onClick={() => setDiagTab("obd")}
+              >
+                Live Vehicle (OBD-II Input)
+                {obdSource && <span className="diagDot" aria-hidden="true" />}
+              </button>
+            </div>
+          )}
           {mission >= 0 && <MissionBanner key={mission} />}
-          {vehicleLab && (
+          {vehicleLab && (page !== 4 || diagTab === "obd") && (
             <ObdPanel key={obdSource ?? "idle"} monitor={page === 2} />
           )}
-          {!linked && (
-            <Content
-              page={page}
-              key={
-                page + "-" + mission + "-" + ([2, 4].includes(page) ? epoch : 0)
-              }
-            />
+          {!hideSim && (
+            <ErrorBoundary
+              resetKey={page + "-" + mission}
+              onReset={() => nav(16)}
+            >
+              <Content
+                page={page}
+                key={
+                  page +
+                  "-" +
+                  mission +
+                  "-" +
+                  ([2, 4].includes(page) ? epoch : 0)
+                }
+              />
+            </ErrorBoundary>
           )}
           <footer>
             AUTOSAR Engineering Academy · R21-11 · Educational labs · Optional

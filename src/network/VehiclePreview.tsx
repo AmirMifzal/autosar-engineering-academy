@@ -93,22 +93,50 @@ function lampEffects(car: T.Group) {
   return { front, rear, map };
 }
 
-// Update on each PID sample. The preview stays idle between replies.
+// Keep engine block at fixed physical scale. Reflect RPM via emissive pulse
+// frequency and a rotating crank/fan indicator inside the engine bay.
 function instruments(car: T.Group) {
   const group = new T.Group();
   car.add(group);
   group.visible = false;
-  const engine = new T.Mesh(
-    new T.SphereGeometry(0.42, 18, 12),
-    new T.MeshBasicMaterial({
-      transparent: true,
-      opacity: 0.56,
-      depthWrite: false,
-    }),
-  );
-  engine.position.set(-1.62, 0.75, 0);
+  const engineMat = new T.MeshStandardMaterial({
+    color: 0x3b4449,
+    metalness: 0.45,
+    roughness: 0.42,
+    emissive: 0x00873e,
+    emissiveIntensity: 0.3,
+    transparent: true,
+    opacity: 0.9,
+  });
+  const engine = new T.Mesh(new T.BoxGeometry(0.56, 0.34, 0.5), engineMat);
+  engine.position.set(-1.62, 0.72, 0);
   engine.renderOrder = 5;
   group.add(engine);
+  const fanHousing = new T.Group();
+  fanHousing.position.set(-1.93, 0.72, 0);
+  const shroud = new T.Mesh(
+    new T.TorusGeometry(0.145, 0.018, 6, 24),
+    new T.MeshBasicMaterial({
+      color: 0xd0d5d2,
+      transparent: true,
+      opacity: 0.75,
+    }),
+  );
+  shroud.rotation.y = Math.PI / 2;
+  fanHousing.add(shroud);
+  const fan = new T.Group();
+  const hubMat = new T.MeshBasicMaterial({ color: 0xe6f6ec });
+  const hub = new T.Mesh(new T.CylinderGeometry(0.036, 0.036, 0.03, 12), hubMat);
+  hub.rotation.z = Math.PI / 2;
+  fan.add(hub);
+  const bladeGeo = new T.BoxGeometry(0.018, 0.24, 0.032);
+  for (let b = 0; b < 2; b++) {
+    const blade = new T.Mesh(bladeGeo, hubMat);
+    blade.rotation.x = (b * Math.PI) / 2;
+    fan.add(blade);
+  }
+  fanHousing.add(fan);
+  group.add(fanHousing);
   const rings = new T.InstancedMesh(
     new T.TorusGeometry(0.3, 0.031, 7, 32),
     new T.MeshBasicMaterial({
@@ -124,24 +152,39 @@ function instruments(car: T.Group) {
       rings.setMatrixAt(i++, new T.Matrix4().makeTranslation(x, 0.395, z));
   rings.renderOrder = 5;
   group.add(rings);
-  let angle = 0;
-  return (values?: Telemetry) => {
-    group.visible = !!values;
-    if (!values) return;
-    const rpm = values["010C"] ?? 0,
-      speed = values["010D"] ?? 0;
-    angle += 0.8;
-    const pulse = 1 + Math.sin(angle) * 0.18;
-    engine.visible =
-      values["010C"] !== undefined || values["0105"] !== undefined;
-    engine.scale.setScalar(0.7 + Math.min(1, rpm / 4500) * pulse);
-    engine.material.color.setHSL(
-      0.55 * (1 - T.MathUtils.clamp(((values["0105"] ?? 40) - 40) / 70, 0, 1)),
-      0.91,
-      0.55,
-    );
-    rings.visible = speed > 0;
-    rings.material.opacity = Math.min(1, 0.24 + speed / 120) * pulse;
+  let phase = 0;
+  let lastValues: Telemetry | undefined;
+  return {
+    apply(values?: Telemetry) {
+      lastValues = values;
+      group.visible = !!values;
+      if (!values) return false;
+      const rpm = values["010C"] ?? 0;
+      const speed = values["010D"] ?? 0;
+      const coolant = values["0105"] ?? 40;
+      const hasEngine =
+        values["010C"] !== undefined || values["0105"] !== undefined;
+      engine.visible = hasEngine;
+      fanHousing.visible = hasEngine;
+      const tempT = T.MathUtils.clamp((coolant - 40) / 70, 0, 1);
+      engineMat.emissive.setHSL(0.55 * (1 - tempT), 0.91, 0.48);
+      const pulse = 0.5 + 0.5 * Math.sin(phase);
+      const rpmNorm = T.MathUtils.clamp(rpm / 4500, 0, 1);
+      engineMat.emissiveIntensity = 0.2 + rpmNorm * (0.45 + 0.75 * pulse);
+      rings.visible = speed > 0;
+      rings.material.opacity =
+        Math.min(1, 0.24 + speed / 120) * (0.82 + 0.18 * pulse);
+      return rpm > 0 || speed > 0;
+    },
+    tick(dt: number) {
+      if (!lastValues) return false;
+      const rpm = lastValues["010C"] ?? 0;
+      const speed = lastValues["010D"] ?? 0;
+      const freq = 1.2 + Math.min(8, rpm / 450);
+      phase += dt * freq * Math.PI * 2;
+      fan.rotation.x += dt * (rpm / 60) * 0.8;
+      return this.apply(lastValues) && (rpm > 0 || speed > 0);
+    },
   };
 }
 function createPreview(
@@ -199,7 +242,25 @@ function createPreview(
   });
   let angle = initial,
     pending = 0,
-    visible = false;
+    visible = false,
+    animating = false,
+    lastFrame = 0;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function animate(now: number) {
+    pending = 0;
+    if (!visible) return;
+    const dt = lastFrame ? Math.min(0.08, (now - lastFrame) / 1000) : 0;
+    lastFrame = now;
+    if (animating && signals && dt > 0 && !reducedMotion.matches) {
+      animating = signals.tick(dt);
+    }
+    draw();
+    if (animating && visible && !reducedMotion.matches) {
+      pending = requestAnimationFrame(animate);
+    } else {
+      lastFrame = 0;
+    }
+  }
   function draw() {
     pending = 0;
     if (!visible) return;
@@ -251,7 +312,7 @@ function createPreview(
     }
   }
   function redraw() {
-    if (visible && !pending) pending = requestAnimationFrame(draw);
+    if (visible && !pending) pending = requestAnimationFrame(animate);
   }
   const ro = new ResizeObserver(redraw);
   ro.observe(host);
@@ -279,7 +340,7 @@ function createPreview(
     update(lamp: boolean, brake: boolean, values?: Telemetry) {
       if (signals) {
         fade(values ? 37 : 0);
-        signals(values);
+        animating = signals.apply(values);
       }
       lamps.front.visible = lamp;
       lamps.rear.visible = brake;
@@ -287,6 +348,7 @@ function createPreview(
     },
     dispose() {
       visible = false;
+      animating = false;
       cancelAnimationFrame(pending);
       ro.disconnect();
       disconnect();

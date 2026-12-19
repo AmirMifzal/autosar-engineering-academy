@@ -124,6 +124,7 @@ try {
   }
   await p.reload();
   await see("7/7");
+  await nav("Dashboard");
   await see("From pedal to motion");
   await p.getByTitle("Toggle theme").click();
   await p.keyboard.press("Control+k");

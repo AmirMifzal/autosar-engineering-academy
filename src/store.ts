@@ -34,6 +34,32 @@ export const pages = [
   "Dictionary",
   "3D network lab",
 ];
+export const pageSlugs = [
+  "lighting",
+  "signal-path",
+  "can-monitor",
+  "scheduler",
+  "diagnostics",
+  "configuration",
+  "missions",
+  "quiz",
+  "foundations",
+  "api",
+  "course",
+  "modules",
+  "processes",
+  "bench",
+  "e2e",
+  "vehicle",
+  "dashboard",
+  "dictionary",
+  "network-3d",
+];
+export function pageFromHash(hash: string): number {
+  const slug = hash.replace(/^#/, "").trim().toLowerCase();
+  const idx = pageSlugs.indexOf(slug);
+  return idx >= 0 ? idx : 16;
+}
 export type Mission = {
   title: string;
   topic: string;
@@ -196,9 +222,7 @@ export const useLab = create<Lab>((set, get) => ({
     set({ [key]: v });
   },
   page:
-    typeof location !== "undefined" && location.hash === "#network-3d"
-      ? 18
-      : 16,
+    typeof location !== "undefined" ? pageFromHash(location.hash) : 16,
   run: true,
   canRunning: false,
   speed: 1,
@@ -360,4 +384,107 @@ export function csv(name: string, rows: (string | number | boolean)[][]) {
       )
       .join("\r\n"),
   );
+}
+export function exportProgress() {
+  const st = useLab.getState();
+  download(
+    "autosar-academy-progress.json",
+    JSON.stringify(
+      {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        completed: st.completed,
+        bookmarks: st.bookmarks,
+        done: st.done,
+        best: st.best,
+        level: st.level,
+        advanced: st.advanced,
+        light: st.light,
+        config: st.c,
+      },
+      null,
+      2,
+    ),
+  );
+  st.set({ notice: "Progress backup exported" });
+}
+export function importProgress(raw: string): string {
+  try {
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return "Invalid backup file";
+    const strList = (v: unknown): string[] | null =>
+      Array.isArray(v)
+        ? Array.from(
+            new Set<string>(v.filter((x): x is string => typeof x === "string")),
+          )
+        : null;
+    const completed = strList(data.completed);
+    const bookmarks = strList(data.bookmarks);
+    const done: number[] | null = Array.isArray(data.done)
+      ? Array.from(
+          new Set<number>(
+            data.done.filter(
+              (x: unknown): x is number =>
+                typeof x === "number" &&
+                Number.isInteger(x) &&
+                x >= 0 &&
+                x < missions.length,
+            ),
+          ),
+        )
+      : null;
+    const best =
+      typeof data.best === "number" &&
+      Number.isFinite(data.best) &&
+      data.best >= 0 &&
+      data.best <= 10
+        ? Math.round(data.best)
+        : null;
+    const level =
+      typeof data.level === "number" &&
+      Number.isInteger(data.level) &&
+      data.level >= 0 &&
+      data.level < 12
+        ? data.level
+        : null;
+    if (!completed && !bookmarks && !done && best === null && level === null)
+      return "No academy progress found in file";
+    const patch: Partial<Lab> = { notice: "Progress backup restored" };
+    if (completed) {
+      save("completed", completed);
+      patch.completed = completed;
+    }
+    if (bookmarks) {
+      save("bookmarks", bookmarks);
+      patch.bookmarks = bookmarks;
+    }
+    if (done) {
+      save("done", done);
+      patch.done = done;
+    }
+    if (best !== null) {
+      save("best", best);
+      patch.best = best;
+    }
+    if (level !== null) {
+      save("level", level);
+      patch.level = level;
+    }
+    if (typeof data.advanced === "boolean") {
+      save("advanced", data.advanced);
+      patch.advanced = data.advanced;
+    }
+    if (typeof data.light === "boolean") {
+      save("academyDay", data.light);
+      patch.light = data.light;
+    }
+    if (data.config && valid(data.config)) {
+      save("config", data.config);
+      patch.c = data.config;
+    }
+    useLab.setState(patch);
+    return "";
+  } catch {
+    return "Could not parse backup JSON";
+  }
 }

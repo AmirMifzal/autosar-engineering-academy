@@ -301,6 +301,19 @@ pre,
 .searchBox p {
   padding: 0 20px;
 }
+.searchBox .row.active {
+  background: var(--dim);
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+.errorFallback {
+  padding: 24px;
+  border-inline-start: 4px solid var(--danger, #c62828);
+}
+.errorFallback p {
+  color: var(--muted);
+  margin: 8px 0 16px;
+}
 @media (min-width: 921px) {
   .miniNav {
     --side: 72px;

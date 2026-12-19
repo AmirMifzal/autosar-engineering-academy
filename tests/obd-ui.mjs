@@ -29,6 +29,9 @@ try {
       await p.locator(".obd").screenshot({ path: name + ".png" });
   };
   await nav("Diagnostics");
+  await p
+    .getByRole("tab", { name: "Live Vehicle (OBD-II Input)", exact: true })
+    .click();
   await p.getByText("Unsupported browser", { exact: false }).waitFor();
   await click("Demo Mode");
   const all = () => p.locator(".obdLog").innerText();

@@ -262,6 +262,28 @@ header .release {
 .homeBookmarks .link {
   min-height: 28px;
 }
+.homeBackup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  border-top: 1px solid var(--line);
+  padding: 10px 19px;
+}
+.homeBackup small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.backupActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.backupActions .link {
+  min-height: 28px;
+}
 .dashboardLower button:focus-visible {
   outline-offset: -3px;
 }
@@ -328,6 +350,7 @@ header .release {
   .dashboardLower h3,
   .homeMissions .row,
   .homeBookmarks,
+  .homeBackup,
   .quickGrid {
     padding-inline: 13px;
   }
@@ -448,7 +471,8 @@ header .release {
     display: none;
   }
   .quickGrid,
-  .homeBookmarks {
+  .homeBookmarks,
+  .homeBackup {
     padding: 13px;
   }
   .quickGrid button {

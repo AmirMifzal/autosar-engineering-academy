@@ -20,6 +20,7 @@ type State = {
   values: Telemetry;
   codes?: string[];
   action?: "03" | "04";
+  traceMode: "01" | "03";
   message: string;
   log: { tx: boolean; raw: string; text: string }[];
 };
@@ -28,6 +29,7 @@ const initial: State = {
   ready: false,
   paused: false,
   values: {},
+  traceMode: "01",
   message: "",
   log: [],
   codes: undefined,
@@ -125,9 +127,12 @@ export async function connect(source: Source) {
     if (session === adapter) fail(e);
   }
 }
+export function setTraceMode(traceMode: "01" | "03") {
+  set({ traceMode });
+}
 export function request(mode: "03" | "04") {
   if (!get().ready || get().action || get().paused || document.hidden) return;
-  set({ action: mode, message: "" });
+  set({ action: mode, traceMode: "03", message: "" });
   schedule();
 }
 export function pause(paused: boolean) {

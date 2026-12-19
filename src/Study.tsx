@@ -20,8 +20,17 @@ import {
   Network,
   Target,
   CarFront,
+  Download,
+  Upload,
 } from "lucide-react";
-import { useLab, missions, save, pages } from "./store";
+import {
+  useLab,
+  missions,
+  save,
+  pages,
+  exportProgress,
+  importProgress,
+} from "./store";
 import { levels, lessons, practice, terms } from "./course";
 import { flows } from "./flows";
 import { Progress, Ask, Source, Code, cp, openModule } from "./Library";
@@ -54,6 +63,7 @@ const missionPreview = [
 export function Dashboard() {
   const { nav, completed, done, bookmarks, best } = useLab();
   const track = useRef<HTMLDivElement>(null);
+  const importInput = useRef<HTMLInputElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   function measure() {
     const el = track.current!;
@@ -105,7 +115,7 @@ export function Dashboard() {
             <Box />
             Interactive 3D lab
           </span>
-          <h1>Virtual vehicle</h1>
+          <h1>3D network lab</h1>
           <p>
             Explore a vehicle’s ECU network in 3D. Follow a signal from the
             brake pedal to the rear lamps.
@@ -297,6 +307,36 @@ export function Dashboard() {
                 </button>
               </div>
             )}
+          </div>
+          <div className="homeBackup">
+            <small>Local progress backup</small>
+            <div className="backupActions">
+              <button className="link" onClick={exportProgress}>
+                <Download size={14} />
+                Export
+              </button>
+              <button
+                className="link"
+                onClick={() => importInput.current?.click()}
+              >
+                <Upload size={14} />
+                Import
+              </button>
+              <input
+                ref={importInput}
+                type="file"
+                accept="application/json,.json"
+                hidden
+                aria-label="Import progress backup JSON"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (!file) return;
+                  const err = importProgress(await file.text());
+                  if (err) useLab.getState().set({ notice: err });
+                }}
+              />
+            </div>
           </div>
         </section>
       </div>

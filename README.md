@@ -1,92 +1,530 @@
-# AUTOSAR Engineering Academy
+# AUTOSAR Engineering Academy <img src="public/icon-192.png" alt="AUTOSAR Engineering Academy" width="32" align="right" />
 
-[Open the academy](https://amirmifzal.github.io/autosar-engineering-academy/) on GitHub Pages. In Chrome or Samsung Internet, open the browser menu and choose Install or Add to Home screen if available. On iPhone, use Safari’s Share menu and Add to Home Screen. Open the site online once before going offline. Browser data clearing removes cached lessons and local progress.
+*An interactive web platform for learning Classic AUTOSAR R21-11, ECU networking, and OBD-II diagnostics.*
 
-## Deployment
+*Built with the tools and technologies:*
 
-The main branch holds the source. GitHub Pages serves the root of gh-pages. Run `pnpm build` then `pnpm test` and publish the contents of `dist` to that branch. `src/site.json` sets the Pages base for Vite, the manifest, and the service worker. Change it if you rename the repository. Run `node tests/pages.mjs` for a scoped offline and WebGL recovery test. Set `PAGES_TEST_URL` to the full site URL with a trailing slash to test the deployment.
+![React](https://img.shields.io/badge/React-61DAFB.svg?style=flat-square&logo=React&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?style=flat-square&logo=TypeScript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF.svg?style=flat-square&logo=Vite&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6.svg?style=flat-square&logo=CSS3&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000.svg?style=flat-square&logo=Three.js&logoColor=white)
+![React Flow](https://img.shields.io/badge/React%20Flow-FF0072.svg?style=flat-square)
+![Zustand](https://img.shields.io/badge/Zustand-443E38.svg?style=flat-square)
+![Radix UI](https://img.shields.io/badge/Radix%20UI-161618.svg?style=flat-square&logo=RadixUI&logoColor=white)
+![Motion](https://img.shields.io/badge/Motion-0055FF.svg?style=flat-square)
+![Lucide](https://img.shields.io/badge/Lucide-F56565.svg?style=flat-square)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33.svg?style=flat-square&logo=Playwright&logoColor=white)
+![Prettier](https://img.shields.io/badge/Prettier-F7B93E.svg?style=flat-square&logo=Prettier&logoColor=black)
+![pnpm](https://img.shields.io/badge/pnpm-F69220.svg?style=flat-square&logo=pnpm&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933.svg?style=flat-square&logo=nodedotjs&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26.svg?style=flat-square&logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)
+![Web Bluetooth](https://img.shields.io/badge/Web%20Bluetooth-0082FC.svg?style=flat-square&logo=bluetooth&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8.svg?style=flat-square&logo=PWA&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF.svg?style=flat-square&logo=githubactions&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222.svg?style=flat-square&logo=githubpages&logoColor=white)
 
-## OBD-II lab
+---
 
-Open Diagnostics, CAN monitor or Virtual vehicle. Demo Mode uses generated ELM327 replies and resets its sample faults each time you connect. To try a compatible BLE adapter on a parked vehicle, open the HTTPS site in Android Chrome or a desktop Chromium browser with Web Bluetooth enabled. Choose Connect Vehicle (BLE) and select the adapter. Bluetooth Classic serial and Wi-Fi dongles are outside this interface. Use Demo Mode if the Bluetooth API is unavailable.
+## 📄 Table of Contents
 
-The console shows the newest 160 Tx/Rx entries in memory. It does not upload or persist vehicle data. Polling pauses in hidden tabs. Leaving the three linked workspaces or closing the page ends the session. Disconnect to resume the independent simulator. Never interact with the app while driving.
+- [✨ Overview](#-overview)
+- [📌 Features](#-features)
+- [📁 Project Structure](#-project-structure)
+  - [📂 Project Index](#-project-index)
+- [🚀 Getting Started](#-getting-started)
+  - [📋 Prerequisites](#-prerequisites)
+  - [🔧 Installation](#-installation)
+  - [💻 Usage](#-usage)
+  - [🧪 Testing](#-testing)
+  - [🙌 Acknowledgments](#-acknowledgments)
 
-The transport discovers FFF0, 18F0 and Nordic UART services, waits for notifications, then sends ATZ, ATE0, ATL0 and ATSP0. The parser expects headers off and normal ELM formatting. It displays the first matching Mode 01 response and aggregates Mode 03 codes without attributing them to a particular ECU. Unknown PIDs show a dash. A timeout closes the session so late bytes cannot be read as the next reply. A BLE connection only confirms adapter access. Vehicle support varies.
+---
 
-Mode 04 is never polled. Its confirmation dialog authorizes a single request to the selected source. On a vehicle, this can erase emissions codes and freeze frames and reset readiness monitors. Follow the vehicle service instructions, record the fault data first and avoid clearing faults for practice. Use Demo Mode for learning.
+## ✨ Overview
 
-The depicted Classic CAN receive sequence is illustrative. CanTp delivers to PduR after transport handling. DCM may consult DEM. The browser only sees the adapter's diagnostic payloads. See the [ELM327 datasheet](https://elg-corporate.com/uploads/2019/12/ELM327DS.pdf), [AUTOSAR R21-11 DCM](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf), [PDU Router](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_PDURouter.pdf) and [Chrome Web Bluetooth guide](https://developer.chrome.com/docs/capabilities/bluetooth). The tests use a mock GATT server and demo frames. Physical adapter validation is still needed.
+**AUTOSAR Engineering Academy** (`autosar-engineering-academy`) is an interactive web-based e-learning platform for exploring **Classic AUTOSAR R21-11** fundamentals, automotive ECU networking, and diagnostic workflows. Built with React, TypeScript, Vite, modular CSS, and Three.js, it combines a structured 12-level curriculum dashboard with a standalone **3D sedan network lab**, deterministic simulation labs, and a **Web Bluetooth OBD-II reader** that supports both live ELM327-compatible adapters and a built-in Demo Mode.
 
-## Offline file
+The application runs as an installable Progressive Web App and is deployed to GitHub Pages via GitHub Actions. Throughout the diagnostic tools, it maintains an explicit boundary separating external **SAE J1979 OBD-II** communication from internal conceptual **Classic AUTOSAR R21-11** stack modeling.
 
-Open **dist/index.html** directly in Edge or Chrome. The single file includes the images, fonts, data, simulations and previous Foundations lesson. Public reference links need an internet connection. The simulator works without a vehicle or account. Use the HTTPS site for optional Bluetooth access.
+---
 
-Use the moon or sun in the top bar to switch between the default light theme and night mode. Each browser remembers its choice.
+## 📌 Features
 
-The dashboard, Lighting control, Virtual vehicle and Foundations all use the 3D network lab vehicle model. Drag or use the rotate button to turn the car. The arrow keys turn it in smaller steps. Double-click the car or press Home with the canvas focused to reset. Previews redraw on demand and need WebGL 2. In Driving inputs, engine power turns on the front lamps and the brake pedal lights the rear lamps.
+- **Structured 12-Level Curriculum:** Guided study dashboard with course progression, scheduling, reference library, guides, quizzes, and foundational modules (`course.ts`, `schedule.ts`, `Study.tsx`, `Library.tsx`, `Config.tsx`, `guides.json`, `quiz.json`, `foundations/`).
+- **Interactive 3D Sedan Network Lab:** Mobile-friendly Three.js 3D vehicle viewer and dedicated standalone network lab (`Car.tsx`, `Vehicle.tsx`, `network/`, `network.html`) for inspecting ECU topology and tracing signals.
+- **Deterministic Simulation & Engineering Labs:** Interactive workbench powered by a deterministic engine (`engine.ts`, `bench.ts`), signal flows (`flows.ts`), oscilloscope view (`Scope.tsx`), instruments (`Instruments.tsx`), experiments (`Experiments.tsx`), engineering views (`Engineering.tsx`), feedback panel (`Feedback.tsx`), and hands-on workshops (`workshops.ts`) covering labs such as Virtual Vehicle, Lighting Control, and CAN monitoring.
+- **Web Bluetooth OBD-II Reader with Demo Mode:** Live telemetry polling for ELM327-compatible BLE adapters (`ObdPanel.tsx`, `obdService.ts`, `obdStore.ts`), with a built-in Demo Mode fallback for browsers that do not support Web Bluetooth.
+- **Explicit Protocol Separation:** Clear disclaimers distinguish live external **SAE J1979** OBD-II polling from internal conceptual **Classic AUTOSAR R21-11** diagnostic simulation.
+- **Modular Custom CSS & Accessible Responsive Layout:** Mobile and desktop layouts styled with dedicated CSS modules (`palette.css`, `identity.css`, `dashboard.css`, `details.css`, `obd.css`, `responsive.css`, `style.css`) and Radix UI components, targeting WCAG AA contrast readability.
+- **Offline-Ready PWA Packaging:** Includes service worker (`sw.js`), app manifest (`manifest.webmanifest`), home-screen icons (`public/icon-180.png`, `icon-192.png`, `icon-512.png`), and `vite-plugin-singlefile` build support for static GitHub Pages deployment.
+- **Automated Model & Browser Verification:** Covers deterministic model tests and headless browser checks via `playwright-core` for the dashboard, engine, foundations, 3D network lab, OBD-II BLE/UI flows, appearance, routes, and responsive views (`tests/`).
 
-CAN monitor opens paused. A fresh session starts at 0.00 s with no simulated frames. Start begins capture, Pause freezes it, and Step advances 10 ms once. Reset clears the buffer. Opening the monitor from another lighting lab keeps its existing frames available for inspection and pauses the clock.
+---
 
-The dashboard opens the 3D lab from **Launch simulator**. The adjacent course button opens the first unfinished lesson. Quick Launch Labs includes the driving simulator under Virtual vehicle. Course recommendations follow local progress and all levels remain open.
+## 📁 Project Structure
 
-## 3D network lab
-
-Open **dist/network.html** for the standalone module or choose **3D network lab** in the academy dashboard, Engineering labs sidebar, or mobile Labs menu. A direct academy link can end in `index.html#network-3d`. Both builds run offline. The 3D viewport requires WebGL 2. The inspector and playback remain usable without it.
-
-To embed the self-contained module, place network.html alongside the host lesson and use this HTML. Append `?theme=night` to the iframe URL for an initial dark theme.
-
-```html
-<iframe src="./network.html" title="Classic AUTOSAR vehicle networking"
-  loading="lazy" style="width:100%;height:clamp(650px,92dvh,1050px);border:0"></iframe>
+```sh
+└── /
+    ├── index.html
+    ├── package.json
+    ├── pnpm-lock.yaml
+    ├── pnpm-workspace.yaml
+    ├── public/
+    │   ├── icon-180.png
+    │   ├── icon-192.png
+    │   └── icon-512.png
+    ├── README.md
+    ├── src/
+    │   ├── bench.ts
+    │   ├── Car.tsx
+    │   ├── Config.tsx
+    │   ├── course.ts
+    │   ├── dashboard.css
+    │   ├── details.css
+    │   ├── engine.ts
+    │   ├── Engineering.tsx
+    │   ├── Experiments.tsx
+    │   ├── Feedback.tsx
+    │   ├── flows.ts
+    │   ├── fonts/
+    │   ├── foundations/
+    │   ├── guides.json
+    │   ├── identity.css
+    │   ├── Instruments.tsx
+    │   ├── inventory.json
+    │   ├── Library.tsx
+    │   ├── main.tsx
+    │   ├── network/
+    │   ├── obd.css
+    │   ├── ObdPanel.tsx
+    │   ├── obdService.ts
+    │   ├── obdStore.ts
+    │   ├── pages.mjs
+    │   ├── palette.css
+    │   ├── quiz.json
+    │   ├── responsive.css
+    │   ├── schedule.ts
+    │   ├── Scope.tsx
+    │   ├── site.json
+    │   ├── spec.json
+    │   ├── store.ts
+    │   ├── Study.tsx
+    │   ├── style.css
+    │   ├── sw.js
+    │   ├── types.d.ts
+    │   ├── Vehicle.tsx
+    │   └── workshops.ts
+    ├── tests/
+    │   ├── appearance.mjs
+    │   ├── browser.mjs
+    │   ├── catalogue.mjs
+    │   ├── dashboard.mjs
+    │   ├── engine.mjs
+    │   ├── foundations.mjs
+    │   ├── models.test.mjs
+    │   ├── network.mjs
+    │   ├── obd-ble.mjs
+    │   ├── obd-ui.mjs
+    │   ├── obd.mjs
+    │   ├── pages.mjs
+    │   ├── previews.mjs
+    │   ├── responsive.mjs
+    │   └── routes.mjs
+    ├── tsconfig.json
+    └── vite.config.ts
 ```
 
-1. Choose a scenario and press Play. Tap a packet to pause and inspect it. Pick a trace step to jump directly to it. Selecting the physical bus step places the packet partway along the wire.
-2. Drag to orbit, zoom with pinch or wheel, and use the camera menu or Reset view. X-ray ranges from solid through translucent to wireframe. The bus filter only changes visibility. Select All to see both legs of a routed scenario.
-3. Choose any ECU by its marker, label or the inspector dropdown. An ECU outside the current path opens a related example. Select a scenario again to restart. The mobile inspector expands from its handle and has separate playback buttons.
+### 📂 Project Index
 
-The sample CAN IDs, LIN frame IDs, UDP ports, timings and payloads are invented teaching data. CAN is broadcast. The moving copies illustrate delivery to the modeled listeners on one shared network. The BCM is the LIN scheduler. Its separate lamp command illustrates one possible logical mapping of brake state. This exercise does not define a road vehicle brake circuit. The speed example forwards the full I-PDU through a configured gateway route from CanIf to SoAd. Compare the [R21-11 PDU Router specification](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_PDURouter.pdf), especially section 9.3. The packet metadata shows application bytes and illustrative cycle time. Playback is deliberately slower than the displayed cycles.
+<details open>
+	<summary><b><code>/</code></b></summary>
+	<!-- __root__ Submodule -->
+	<details>
+		<summary><b>__root__</b></summary>
+		<blockquote>
+			<div class='directory-path' style='padding: 8px 0; color: #666;'>
+				<code><b>⦿ __root__</b></code>
+			</div>
+			<table style='width: 100%; border-collapse: collapse;'>
+				<thead>
+					<tr style='background-color: #f8f9fa;'>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>File Name</th>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>Summary</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>index.html</code></b></td>
+						<td style='padding: 8px;'>Application HTML entry point.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>package.json</code></b></td>
+						<td style='padding: 8px;'>Project dependencies and <code>pnpm</code> scripts (<code>dev</code>, <code>build</code>, <code>test</code>).</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>pnpm-lock.yaml</code></b></td>
+						<td style='padding: 8px;'>Locked dependency tree for reproducible installs.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>pnpm-workspace.yaml</code></b></td>
+						<td style='padding: 8px;'>pnpm workspace configuration.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>README.md</code></b></td>
+						<td style='padding: 8px;'>Repository documentation.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>tsconfig.json</code></b></td>
+						<td style='padding: 8px;'>TypeScript compiler configuration.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>vite.config.ts</code></b></td>
+						<td style='padding: 8px;'>Vite build and bundling configuration.</td>
+					</tr>
+				</tbody>
+			</table>
+		</blockquote>
+	</details>
+	<!-- public Submodule -->
+	<details>
+		<summary><b>public</b></summary>
+		<blockquote>
+			<div class='directory-path' style='padding: 8px 0; color: #666;'>
+				<code><b>⦿ public</b></code>
+			</div>
+			<table style='width: 100%; border-collapse: collapse;'>
+				<thead>
+					<tr style='background-color: #f8f9fa;'>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>File Name</th>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>Summary</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>icon-180.png</code></b></td>
+						<td style='padding: 8px;'>180×180 home-screen icon for PWA support.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>icon-192.png</code></b></td>
+						<td style='padding: 8px;'>192×192 PWA app icon.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>icon-512.png</code></b></td>
+						<td style='padding: 8px;'>512×512 PWA app icon.</td>
+					</tr>
+				</tbody>
+			</table>
+		</blockquote>
+	</details>
+	<!-- src Submodule -->
+	<details>
+		<summary><b>src</b></summary>
+		<blockquote>
+			<div class='directory-path' style='padding: 8px 0; color: #666;'>
+				<code><b>⦿ src</b></code>
+			</div>
+			<table style='width: 100%; border-collapse: collapse;'>
+				<thead>
+					<tr style='background-color: #f8f9fa;'>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>File Name</th>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>Summary</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>bench.ts</code></b></td>
+						<td style='padding: 8px;'>Simulation workbench helpers and setup.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Car.tsx</code></b></td>
+						<td style='padding: 8px;'>Three.js 3D sedan viewer component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Config.tsx</code></b></td>
+						<td style='padding: 8px;'>Curriculum and application configuration view.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>course.ts</code></b></td>
+						<td style='padding: 8px;'>12-level curriculum data and progression definitions.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>dashboard.css</code></b></td>
+						<td style='padding: 8px;'>Styles for the curriculum and study dashboard layout.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>details.css</code></b></td>
+						<td style='padding: 8px;'>Styles for detail panels and expandable sections.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>engine.ts</code></b></td>
+						<td style='padding: 8px;'>Deterministic simulation engine.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Engineering.tsx</code></b></td>
+						<td style='padding: 8px;'>Engineering views component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Experiments.tsx</code></b></td>
+						<td style='padding: 8px;'>Interactive experiments lab component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Feedback.tsx</code></b></td>
+						<td style='padding: 8px;'>Feedback panel component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>flows.ts</code></b></td>
+						<td style='padding: 8px;'>Signal flow definitions and helpers.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>fonts/</code></b></td>
+						<td style='padding: 8px;'>Local font assets.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>foundations/</code></b></td>
+						<td style='padding: 8px;'>Foundational Classic AUTOSAR learning modules.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>guides.json</code></b></td>
+						<td style='padding: 8px;'>Structured guide content data.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>identity.css</code></b></td>
+						<td style='padding: 8px;'>Visual identity and branding stylesheet.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Instruments.tsx</code></b></td>
+						<td style='padding: 8px;'>Virtual instruments display component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>inventory.json</code></b></td>
+						<td style='padding: 8px;'>Structured inventory data for the platform.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Library.tsx</code></b></td>
+						<td style='padding: 8px;'>Reference library view component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>main.tsx</code></b></td>
+						<td style='padding: 8px;'>React application entry point.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>network/</code></b></td>
+						<td style='padding: 8px;'>Standalone 3D ECU network lab modules.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>obd.css</code></b></td>
+						<td style='padding: 8px;'>Styles for the Web Bluetooth OBD-II reader panel.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>ObdPanel.tsx</code></b></td>
+						<td style='padding: 8px;'>Web Bluetooth OBD-II reader UI panel.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>obdService.ts</code></b></td>
+						<td style='padding: 8px;'>OBD-II communication service for BLE ELM327 adapters and Demo Mode fallback.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>obdStore.ts</code></b></td>
+						<td style='padding: 8px;'>State store for OBD-II connection and telemetry.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>pages.mjs</code></b></td>
+						<td style='padding: 8px;'>Page configuration or build script.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>palette.css</code></b></td>
+						<td style='padding: 8px;'>Color palette tokens and contrast theme variables.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>quiz.json</code></b></td>
+						<td style='padding: 8px;'>Quiz question bank data.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>responsive.css</code></b></td>
+						<td style='padding: 8px;'>Responsive breakpoints for mobile and desktop layouts.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>schedule.ts</code></b></td>
+						<td style='padding: 8px;'>Study scheduling logic and data.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Scope.tsx</code></b></td>
+						<td style='padding: 8px;'>Oscilloscope view component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>site.json</code></b></td>
+						<td style='padding: 8px;'>Site metadata and configuration data.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>spec.json</code></b></td>
+						<td style='padding: 8px;'>Specification data used by the app.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>store.ts</code></b></td>
+						<td style='padding: 8px;'>Global application state store (Zustand).</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Study.tsx</code></b></td>
+						<td style='padding: 8px;'>Guided study dashboard component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>style.css</code></b></td>
+						<td style='padding: 8px;'>Base and global application stylesheet.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>sw.js</code></b></td>
+						<td style='padding: 8px;'>Service worker for offline PWA packaging.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>types.d.ts</code></b></td>
+						<td style='padding: 8px;'>TypeScript type declarations.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>Vehicle.tsx</code></b></td>
+						<td style='padding: 8px;'>Vehicle viewer component.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>workshops.ts</code></b></td>
+						<td style='padding: 8px;'>Hands-on workshop definitions and content.</td>
+					</tr>
+				</tbody>
+			</table>
+		</blockquote>
+	</details>
+	<!-- tests Submodule -->
+	<details>
+		<summary><b>tests</b></summary>
+		<blockquote>
+			<div class='directory-path' style='padding: 8px 0; color: #666;'>
+				<code><b>⦿ tests</b></code>
+			</div>
+			<table style='width: 100%; border-collapse: collapse;'>
+				<thead>
+					<tr style='background-color: #f8f9fa;'>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>File Name</th>
+						<th style='font-weight: bold; text-align: left; padding: 8px; border-bottom: 2px solid #dee2e6;'>Summary</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>appearance.mjs</code></b></td>
+						<td style='padding: 8px;'>Visual and appearance checks.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>browser.mjs</code></b></td>
+						<td style='padding: 8px;'>Headless browser test utilities (<code>playwright-core</code>).</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>catalogue.mjs</code></b></td>
+						<td style='padding: 8px;'>Catalogue content and structure checks.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>dashboard.mjs</code></b></td>
+						<td style='padding: 8px;'>Dashboard UI browser tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>engine.mjs</code></b></td>
+						<td style='padding: 8px;'>Deterministic simulation engine tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>foundations.mjs</code></b></td>
+						<td style='padding: 8px;'>Foundational module tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>models.test.mjs</code></b></td>
+						<td style='padding: 8px;'>Deterministic model unit tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>network.mjs</code></b></td>
+						<td style='padding: 8px;'>3D network lab tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>obd-ble.mjs</code></b></td>
+						<td style='padding: 8px;'>OBD-II Web Bluetooth logic tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>obd-ui.mjs</code></b></td>
+						<td style='padding: 8px;'>OBD-II reader panel UI tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>obd.mjs</code></b></td>
+						<td style='padding: 8px;'>Core OBD-II behavior tests.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>pages.mjs</code></b></td>
+						<td style='padding: 8px;'>Page output checks.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>previews.mjs</code></b></td>
+						<td style='padding: 8px;'>Preview rendering checks.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>responsive.mjs</code></b></td>
+						<td style='padding: 8px;'>Mobile and desktop responsive layout checks.</td>
+					</tr>
+					<tr style='border-bottom: 1px solid #dee2e6;'>
+						<td style='padding: 8px;'><b><code>routes.mjs</code></b></td>
+						<td style='padding: 8px;'>Application route checks.</td>
+					</tr>
+				</tbody>
+			</table>
+		</blockquote>
+	</details>
+</details>
 
-### Extending the module
+---
 
-- Edit `src/network/network.json` to add an ECU with a unique id, label, role, sample key and position [x, y, z]. The nose faces negative X, Y points up. Add cable endpoints and optional spline waypoints in edges. The branch graph must connect the sender to every receiver on its bus.
-- Add a messages entry with sender, receivers, bus, addressing, hex bytes, cycle, signal explanation and outcome. A scenario lists its frame keys in order. The diagram follows the cable graph in either direction. Additional module notes live under modules as transmit and receive text. Only insert a module into layers if the actual data path uses it. Specialized behaviors such as DCM transport or DEM event storage need corresponding logic in Scenarios.ts.
-- NetworkLab.tsx owns playback and selection. Scene.tsx manages OrbitControls, camera framing, picking and rendering. VehicleModel.ts and WiringHarness.ts construct the geometry. InspectorPanel.tsx renders the responsive trace. Run `pnpm build` to regenerate both pages and `pnpm test` to check the data links, traces and browser interactions.
+## 🚀 Getting Started
 
-## Phone and tablet layout
+### 📋 Prerequisites
 
-At 920 CSS pixels and below, the bottom bar opens Home, Learn, Labs, Modules and More. Swipe the course cards, choose a level and lesson from the menus, or tap Labs to switch experiments. On small screens a CAN row opens its decoder. Tap the signal plot to pause, then move Inspect to read individual samples. The scheduler has a separate interval slider for precise selection.
+- **Node.js** 24
+- **pnpm** 11
 
-To use a phone, serve the contents of dist from a static website or transfer the single dist/index.html file to a browser that supports local HTML and JavaScript. Some phone file-preview apps disable scripts. For a local preview on a trusted private Wi-Fi network, run `pnpm exec vite preview --host 0.0.0.0` from the project after the build. Open the Network URL printed by Vite on the phone. This makes the preview available to other devices on reachable networks until you press Ctrl+C. Do not use this command on public networks. Browser progress is local to each device and site address.
+### 🔧 Installation
 
-## First session
+```sh
+pnpm install
+```
 
-1. Start with Learning path, levels 1 to 3. Choose Advanced in the header for engineering notes and indexed API links. Ctrl K opens search.
-2. In Virtual vehicle start the engine, change accelerator and brake, then disable the gateway. Observe the ABS and cluster, compare the receiver byte order, step the clock and replay up to 30 seconds of recorded state.
-3. In Lighting control the BCM sends LightingCmd to the FLM. Turn the lamp on, disconnect the load and inspect the current feedback. Compare a communication loss using the same inputs.
-4. Try Missions. Each of the seven exercises has a measurable completion condition. Opening a mission replaces the current experiment. Exit restores the saved configuration.
-5. Use Configuration for draft tests. Apply to restart the virtual ECUs and save outside missions. Export settings, test results, traces or the lighting DBC from their respective workspaces.
+### 💻 Usage
 
-## Scope
+Start the local development server:
 
-- 12 levels and 32 concise lessons. 21 process diagrams. 100 BSW entries, 9 libraries and 5 supporting headers in the directory. LinTp shares the LinIf document. SchM refers to the RTE specification.
-- Course content, examples and simulations are educational. The diagram paths illustrate one deployment, not universal initialization sequences. The module directory combines individual notes with a shared contract exercise. Specialized labs cover selected paths. The remaining entries have introductory coverage, not a complete implementation or conformance suite.
-- Simulation time advances on the lighting-related pages. The 10 ms lighting model has fixed delay, cyclic Tx, sampled inputs and a bounded history. The separate vehicle model releases one frame per sender per tick and compares standard CAN data-frame IDs. Payloads, thresholds, feedback, DTCs and fault reactions are examples. It is not a physics, timing or safety validation tool.
-- CRC check values can be tested with ASCII 123456789. The E2E bench illustrates selected P01 and P02 layouts with a simplified acceptance policy. Diagnostic payloads, segmentation, session examples, NvM persistence and XCP transfers are intentionally scoped models. Tests never connect to hardware.
-- Local storage holds completed lessons, bookmarks, scores, mission badges, theme, lab configuration and virtual memory blocks. The browser controls storage for file URLs. Private browsing, moving the file or clearing site data can affect persistence.
+```sh
+pnpm dev
+```
 
-## Development
+Build the production output (emits the academy dashboard and standalone 3D lab into `dist/`):
 
-Use Node 24 and pnpm 11. Run `pnpm install --frozen-lockfile`, `pnpm dev` and `pnpm build`. The build emits the academy and the standalone 3D module. `pnpm test` runs model checks and headless Edge browser tests. Use `node --test tests/engine.mjs tests/models.test.mjs` for just the deterministic tests.
+```sh
+pnpm build
+```
 
-- src/course.ts and workshops.ts contain the curriculum, flows.ts the sequence studies, inventory.json the catalogue, guides.json the original role summaries and spec.json a PDF text index of identifiers and page occurrences.
-- src/engine.ts, schedule.ts and bench.ts hold deterministic models. src/store.ts manages scenario state, progress and completion criteria. Vehicle.tsx implements the independent driving bench.
-- The Foundations lab runs in an iframe with the shared palette from src/palette.css. The build regenerates src/foundations/lab.html before embedding it. Run `pnpm foundations` after editing that lab during development.
-- Local Inter and IBM Plex Mono font licenses reside in src/fonts. The car illustration was created for this project.
+Production builds are published from `dist/` to the `gh-pages` branch via GitHub Actions.
 
-## Sources and validation limits
+### 🧪 Testing
 
-- [AUTOSAR Classic R21-11 inventory](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_TR_BSWModuleList.pdf). Module pages link to R21-11 specifications. The API index is a search aid extracted from document text. Occurrences may be examples, variants or generated patterns and page references can point to discussion rather than declaration. Check names, signatures, service contracts and availability in the matching SWS and generated headers.
-- [AUTOSAR system description](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_TPS_SystemTemplate.pdf), [COM](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_COM.pdf), [CRC](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_CRCLibrary.pdf), [E2E](https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_E2EProtocol.pdf).
-- [ASAM XCP](https://www.asam.net/standards/detail/mcd-1-xcp/) and [A2L](https://www.asam.net/standards/detail/mcd-2-mc/).
-- [ISO 26262-9](https://www.iso.org/standard/68391.html) and [ISO/SAE 21434](https://www.iso.org/standard/70918.html). This academy does not claim safety or cybersecurity compliance.
+Run the deterministic model checks and headless browser test suite:
+
+```sh
+pnpm test
+```
+---
+
+## 🙌 Acknowledgments
+
+- **Standards & Specifications:** Inspired by **Classic AUTOSAR R21-11** architecture documentation and the **SAE J1979** OBD-II diagnostic standard. This is an independent educational project and is not affiliated with or endorsed by AUTOSAR or SAE International.
+- **Open-Source Ecosystem:** Built with **React**, **TypeScript**, **Vite**, **Three.js**, **React Flow**, **Zustand**, **Radix UI**, **Motion**, **Lucide**, **Playwright**, **Prettier**, and **pnpm**.
+- **Web Standards:** Uses the **Web Bluetooth API** for optional ELM327-compatible BLE adapter connectivity alongside an offline Demo Mode.
+- **Documentation:** Initial README scaffold generated with **readme-ai** and customized for this repository.
+
+---
+
+<div align="right">
+
+[![Back to Top](https://img.shields.io/badge/⬆_BACK_TO_TOP-151515?style=flat-square)](#autosar-engineering-academy)
+
+</div>

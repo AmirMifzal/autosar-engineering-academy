@@ -1,0 +1,86 @@
+.vehiclePreview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  isolation: isolate;
+  color: var(--brand);
+}
+.preview-drive {
+  aspect-ratio: 2.25;
+  height: auto;
+  max-height: 230px;
+  margin-bottom: 8px;
+}
+.vehiclePreview canvas,
+.previewPins,
+.previewPins svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vehiclePreview canvas {
+  touch-action: none;
+  cursor: grab;
+  mask-image:
+    linear-gradient(to bottom, black 94%, transparent),
+    linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-composite: intersect;
+  outline-offset: -4px;
+}
+.vehiclePreview canvas:active {
+  cursor: grabbing;
+}
+.previewPins {
+  pointer-events: none;
+}
+.previewPins[hidden] {
+  display: none;
+}
+.previewPins path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.previewPins .wireBack {
+  stroke: var(--panel);
+  stroke-width: 3.2;
+  opacity: 0.83;
+}
+.vehiclePreview .previewTurn {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--brand);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+}
+.vehiclePreview .previewTurn:hover,
+.vehiclePreview .previewTurn:focus-visible {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.previewUnavailable {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.previewUnavailable strong {
+  display: block;
+  font-size: 14px;
+}

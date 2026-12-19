@@ -1,0 +1,680 @@
+[
+  ["Adc", "ADC Driver", "123", "AUTOSAR_SWS_ADCDriver.pdf", "I/O Drivers"],
+  [
+    "Arti",
+    "AUTOSAR Run-Time Interface",
+    "005",
+    "AUTOSAR_SWS_ClassicPlatformARTI.pdf",
+    "System Services"
+  ],
+  [
+    "BswM",
+    "BSW Mode Manager",
+    "042",
+    "AUTOSAR_SWS_BSWModeManager.pdf",
+    "System Services"
+  ],
+  [
+    "SchM",
+    "BSW Scheduler Module",
+    "130",
+    "AUTOSAR_SWS_RTE.pdf",
+    "System Services"
+  ],
+  [
+    "BndM",
+    "Bulk NvData Manager",
+    "023",
+    "AUTOSAR_SWS_BulkNvDataManager.pdf",
+    "Memory Services"
+  ],
+  [
+    "Mirror",
+    "Bus Mirroring",
+    "048",
+    "AUTOSAR_SWS_BusMirroring.pdf",
+    "Communication Services"
+  ],
+  [
+    "Can",
+    "CAN Driver",
+    "080",
+    "AUTOSAR_SWS_CANDriver.pdf",
+    "Communication Drivers"
+  ],
+  [
+    "CanIf",
+    "CAN Interface",
+    "060",
+    "AUTOSAR_SWS_CANInterface.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "CanNm",
+    "CAN Network Management",
+    "031",
+    "AUTOSAR_SWS_CANNetworkManagement.pdf",
+    "Communication Services"
+  ],
+  [
+    "CanSM",
+    "CAN State Manager",
+    "140",
+    "AUTOSAR_SWS_CANStateManager.pdf",
+    "Communication Services"
+  ],
+  [
+    "CanTrcv",
+    "CAN Transceiver Driver",
+    "070",
+    "AUTOSAR_SWS_CANTransceiverDriver.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "CanTp",
+    "CAN Transport Layer",
+    "035",
+    "AUTOSAR_SWS_CANTransportLayer.pdf",
+    "Communication Services"
+  ],
+  ["Com", "COM", "050", "AUTOSAR_SWS_COM.pdf", "Communication Services"],
+  [
+    "ComXf",
+    "COM Based Transformer",
+    "175",
+    "AUTOSAR_SWS_COMBasedTransformer.pdf",
+    "Communication Services"
+  ],
+  [
+    "ComM",
+    "COM Manager",
+    "012",
+    "AUTOSAR_SWS_COMManager.pdf",
+    "System Services"
+  ],
+  [
+    "CDD",
+    "Complex Drivers",
+    "255; 2048-4095",
+    "not applicable",
+    "Complex Drivers"
+  ],
+  [
+    "CorTst",
+    "Core Test",
+    "103",
+    "AUTOSAR_SWS_CoreTest.pdf",
+    "Microcontroller Drivers"
+  ],
+  [
+    "Crypto",
+    "Crypto Driver",
+    "114",
+    "AUTOSAR_SWS_CryptoDriver.pdf",
+    "Crypto Drivers"
+  ],
+  [
+    "CryIf",
+    "Crypto Interface",
+    "112",
+    "AUTOSAR_SWS_CryptoInterface.pdf",
+    "Crypto HW Abstraction"
+  ],
+  [
+    "Csm",
+    "Crypto Service Manager",
+    "110",
+    "AUTOSAR_SWS_CryptoServiceManager.pdf",
+    "Crypto Services"
+  ],
+  [
+    "Det",
+    "Default Error Tracer",
+    "015",
+    "AUTOSAR_SWS_DefaultErrorTracer.pdf",
+    "System Services"
+  ],
+  [
+    "Dcm",
+    "Diagnostic Communication Manager",
+    "053",
+    "AUTOSAR_SWS_DiagnosticCommunicationManager.pdf",
+    "Communication Services"
+  ],
+  [
+    "Dem",
+    "Diagnostic Event Manager",
+    "054",
+    "AUTOSAR_SWS_DiagnosticEventManager.pdf",
+    "System Services"
+  ],
+  [
+    "Dlt",
+    "Diagnostic Log and Trace",
+    "055",
+    "AUTOSAR_SWS_DiagnosticLogAndTrace.pdf",
+    "Communication Services"
+  ],
+  [
+    "DoIP",
+    "Diagnostic over IP",
+    "173",
+    "AUTOSAR_SWS_DiagnosticOverIP.pdf",
+    "Communication Services"
+  ],
+  ["Dio", "DIO Driver", "120", "AUTOSAR_SWS_DIODriver.pdf", "I/O Drivers"],
+  [
+    "E2EXf",
+    "E2E Transformer",
+    "176",
+    "AUTOSAR_SWS_E2ETransformer.pdf",
+    "Communication Services"
+  ],
+  [
+    "EcuM",
+    "ECU State Manager",
+    "010",
+    "AUTOSAR_SWS_ECUStateManager.pdf",
+    "System Services"
+  ],
+  [
+    "Ea",
+    "EEPROM Abstraction",
+    "040",
+    "AUTOSAR_SWS_EEPROMAbstraction.pdf",
+    "Memory HW Abstraction"
+  ],
+  [
+    "Eep",
+    "EEPROM Driver",
+    "090",
+    "AUTOSAR_SWS_EEPROMDriver.pdf",
+    "Memory Drivers"
+  ],
+  [
+    "Eth",
+    "Ethernet Driver",
+    "088",
+    "AUTOSAR_SWS_EthernetDriver.pdf",
+    "Communication Drivers"
+  ],
+  [
+    "EthIf",
+    "Ethernet Interface",
+    "065",
+    "AUTOSAR_SWS_EthernetInterface.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "EthSM",
+    "Ethernet State Manager",
+    "143",
+    "AUTOSAR_SWS_EthernetStateManager.pdf",
+    "Communication Services"
+  ],
+  [
+    "EthSwt",
+    "Ethernet Switch Driver",
+    "089",
+    "AUTOSAR_SWS_EthernetSwitchDriver.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "EthTrcv",
+    "Ethernet Transceiver Driver",
+    "073",
+    "AUTOSAR_SWS_EthernetTransceiverDriver.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "Fls",
+    "Flash Driver",
+    "092",
+    "AUTOSAR_SWS_FlashDriver.pdf",
+    "Memory Drivers"
+  ],
+  [
+    "Fee",
+    "Flash EEPROM Emulation",
+    "021",
+    "AUTOSAR_SWS_FlashEEPROMEmulation.pdf",
+    "Memory HW Abstraction"
+  ],
+  [
+    "FlsTst",
+    "Flash Test",
+    "104",
+    "AUTOSAR_SWS_FlashTest.pdf",
+    "Memory Drivers"
+  ],
+  [
+    "FrArTp",
+    "FlexRay AUTOSAR Transport Layer",
+    "038",
+    "AUTOSAR_SWS_FlexRayARTransportLayer.pdf",
+    "Communication Services"
+  ],
+  [
+    "Fr",
+    "FlexRay Driver",
+    "081",
+    "AUTOSAR_SWS_FlexRayDriver.pdf",
+    "Communication Drivers"
+  ],
+  [
+    "FrIf",
+    "FlexRay Interface",
+    "061",
+    "AUTOSAR_SWS_FlexRayInterface.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "FrTp",
+    "FlexRay ISO Transport Layer",
+    "036",
+    "AUTOSAR_SWS_FlexRayISOTransportLayer.pdf",
+    "Communication Services"
+  ],
+  [
+    "FrNm",
+    "FlexRay Network Management",
+    "032",
+    "AUTOSAR_SWS_FlexRayNetworkManagement.pdf",
+    "Communication Services"
+  ],
+  [
+    "FrSM",
+    "FlexRay State Manager",
+    "142",
+    "AUTOSAR_SWS_FlexRayStateManager.pdf",
+    "Communication Services"
+  ],
+  [
+    "FrTrcv",
+    "FlexRay Tranceiver Driver",
+    "071",
+    "AUTOSAR_SWS_FlexRayTransceiverDriver.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "FiM",
+    "Function Inhibition Manager",
+    "011",
+    "AUTOSAR_SWS_FunctionInhibitionManager.pdf",
+    "System Services"
+  ],
+  [
+    "Gpt",
+    "GPT Driver",
+    "100",
+    "AUTOSAR_SWS_GPTDriver.pdf",
+    "Microcontroller Drivers"
+  ],
+  ["Icu", "ICU Driver", "122", "AUTOSAR_SWS_ICUDriver.pdf", "I/O Drivers"],
+  [
+    "IdsM",
+    "Intrusion Detection System Manager",
+    "108",
+    "AUTOSAR_SWS_IntrusionDetectionSystemManager.pdf",
+    "Crypto Services"
+  ],
+  [
+    "IoHwAb",
+    "IO HW Abstraction",
+    "254",
+    "AUTOSAR_SWS_IOHardwareAbstraction.pdf",
+    "I/O HW Abstraction"
+  ],
+  [
+    "Comtype",
+    "Communication Stack Types",
+    "196",
+    "AUTOSAR_SWS_CommunicationStackTypes.pdf",
+    "Headers"
+  ],
+  [
+    "Compiler",
+    "Compiler Abstraction",
+    "198",
+    "AUTOSAR_SWS_CompilerAbstraction.pdf",
+    "Headers"
+  ],
+  [
+    "MemMap",
+    "Memory Mapping",
+    "195",
+    "AUTOSAR_SWS_MemoryMapping.pdf",
+    "Headers"
+  ],
+  [
+    "Platform",
+    "Platform Types",
+    "199",
+    "AUTOSAR_SWS_PlatformTypes.pdf",
+    "Headers"
+  ],
+  ["Std", "Standard Types", "197", "AUTOSAR_SWS_StandardTypes.pdf", "Headers"],
+  [
+    "IpduM",
+    "IPDU Multiplexer",
+    "052",
+    "AUTOSAR_SWS_IPDUMultiplexer.pdf",
+    "Communication Services"
+  ],
+  [
+    "KeyM",
+    "Key Manager",
+    "109",
+    "AUTOSAR_SWS_KeyManager.pdf",
+    "Crypto Services"
+  ],
+  [
+    "LdCom",
+    "Large Data COM",
+    "049",
+    "AUTOSAR_SWS_LargeDataCOM.pdf",
+    "Communication Services"
+  ],
+  [
+    "Lin",
+    "LIN Driver",
+    "082",
+    "AUTOSAR_SWS_LINDriver.pdf",
+    "Communication Drivers"
+  ],
+  [
+    "LinIf",
+    "LIN Interface",
+    "062",
+    "AUTOSAR_SWS_LINInterface.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "LinSM",
+    "LIN State Manager",
+    "141",
+    "AUTOSAR_SWS_LINStateManager.pdf",
+    "Communication Services"
+  ],
+  [
+    "LinTrcv",
+    "LIN Transceiver Driver",
+    "064",
+    "AUTOSAR_SWS_LINTransceiverDriver.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "Mcu",
+    "MCU Driver",
+    "101",
+    "AUTOSAR_SWS_MCUDriver.pdf",
+    "Microcontroller Drivers"
+  ],
+  [
+    "MemIf",
+    "Memory Abstraction Interface",
+    "022",
+    "AUTOSAR_SWS_MemoryAbstractionInterface.pdf",
+    "Memory Services"
+  ],
+  [
+    "MemAcc",
+    "Memory Access",
+    "041",
+    "AUTOSAR_SWS_MemoryAccess.pdf",
+    "Memory HW Abstraction"
+  ],
+  [
+    "Mem",
+    "Memory Driver",
+    "091",
+    "AUTOSAR_SWS_MemoryDriver.pdf",
+    "Memory Drivers"
+  ],
+  [
+    "Nm",
+    "Network Management Interface",
+    "029",
+    "AUTOSAR_SWS_NetworkManagementInterface.pdf",
+    "Communication Services"
+  ],
+  [
+    "NvM",
+    "NVRAM Manager",
+    "020",
+    "AUTOSAR_SWS_NVRAMManager.pdf",
+    "Memory Services"
+  ],
+  ["Ocu", "OCU Driver", "125", "AUTOSAR_SWS_OCUDriver.pdf", "I/O Drivers"],
+  ["Os", "OS", "001", "AUTOSAR_SWS_OS.pdf", "System Services - OS"],
+  [
+    "PduR",
+    "PDU Router",
+    "051",
+    "AUTOSAR_SWS_PDURouter.pdf",
+    "Communication Services"
+  ],
+  ["Port", "Port Driver", "124", "AUTOSAR_SWS_PortDriver.pdf", "I/O Drivers"],
+  ["Pwm", "PWM Driver", "121", "AUTOSAR_SWS_PWMDriver.pdf", "I/O Drivers"],
+  ["RamTst", "RAM Test", "093", "AUTOSAR_SWS_RAMTest.pdf", "Memory Drivers"],
+  ["Rte", "RTE", "002", "AUTOSAR_SWS_RTE.pdf", "RTE"],
+  [
+    "J1939Dcm",
+    "SAE J1939 Diagnostic Communication Manager",
+    "058",
+    "AUTOSAR_SWS_SAEJ1939DiagnosticCommunicationManager.pdf",
+    "Communication Services"
+  ],
+  [
+    "J1939Nm",
+    "SAE J1939 Network Management",
+    "034",
+    "AUTOSAR_SWS_SAEJ1939NetworkManagement.pdf",
+    "Communication Services"
+  ],
+  [
+    "J1939Rm",
+    "SAE J1939 Request Manager",
+    "059",
+    "AUTOSAR_SWS_SAEJ1939RequestManager.pdf",
+    "Communication Services"
+  ],
+  [
+    "J1939Tp",
+    "SAE J1939 Transport Layer",
+    "037",
+    "AUTOSAR_SWS_SAEJ1939TransportLayer.pdf",
+    "Communication Services"
+  ],
+  [
+    "SecOC",
+    "Secure Onboard Communication",
+    "150",
+    "AUTOSAR_SWS_SecureOnboardCommunication.pdf",
+    "Communication Services"
+  ],
+  [
+    "Sd",
+    "Service Discovery",
+    "171",
+    "AUTOSAR_SWS_ServiceDiscovery.pdf",
+    "Communication Services"
+  ],
+  [
+    "SoAd",
+    "Socket Adaptor",
+    "056",
+    "AUTOSAR_SWS_SocketAdaptor.pdf",
+    "Communication Services"
+  ],
+  [
+    "SwCluC",
+    "Software Cluster Connection",
+    "016",
+    "AUTOSAR_SWS_SoftwareClusterConnection.pdf",
+    "System Services"
+  ],
+  [
+    "SomeIpXf",
+    "SOME/IP Transformer",
+    "174",
+    "AUTOSAR_SWS_SOMEIPTransformer.pdf",
+    "Communication Services"
+  ],
+  [
+    "SomeIpTp",
+    "SOME/IP Transport Protocol",
+    "177",
+    "AUTOSAR_SWS_SOMEIPTransportProtocol.pdf",
+    "Communication Services"
+  ],
+  [
+    "Spi",
+    "SPI Handler Driver",
+    "083",
+    "AUTOSAR_SWS_SPIHandlerDriver.pdf",
+    "Communication Drivers"
+  ],
+  [
+    "StbM",
+    "Synchronized Time-Base Manager",
+    "160",
+    "AUTOSAR_SWS_SynchronizedTimeBaseManager.pdf",
+    "System Services"
+  ],
+  [
+    "TcpIp",
+    "TCP/IP Stack",
+    "170",
+    "AUTOSAR_SWS_TcpIp.pdf",
+    "Communication Services"
+  ],
+  [
+    "Tm",
+    "Time Service",
+    "014",
+    "AUTOSAR_SWS_TimeService.pdf",
+    "System Services"
+  ],
+  [
+    "CanTSyn",
+    "Time Sync Over CAN",
+    "161",
+    "AUTOSAR_SWS_TimeSyncOverCAN.pdf",
+    "Communication Services"
+  ],
+  [
+    "EthTSyn",
+    "Time Sync Over Ethernet",
+    "164",
+    "AUTOSAR_SWS_TimeSyncOverEthernet.pdf",
+    "Communication Services"
+  ],
+  [
+    "FrTSyn",
+    "Time Sync Over FlexRay",
+    "163",
+    "AUTOSAR_SWS_TimeSyncOverFlexRay.pdf",
+    "Communication Services"
+  ],
+  [
+    "Ttcan",
+    "TTCAN Driver",
+    "084",
+    "AUTOSAR_SWS_TTCANDriver.pdf",
+    "Communication Drivers"
+  ],
+  [
+    "TtcanIf",
+    "TTCAN Interface",
+    "066",
+    "AUTOSAR_SWS_TTCANInterface.pdf",
+    "Communication HW Abstraction"
+  ],
+  [
+    "UdpNm",
+    "UDP Network Management",
+    "033",
+    "AUTOSAR_SWS_UDPNetworkManagement.pdf",
+    "Communication Services"
+  ],
+  [
+    "V2xBtp",
+    "Vehicle-2-X Basic Transport",
+    "183",
+    "AUTOSAR_SWS_V2XBasicTransport.pdf",
+    "Off-board Comm. Services"
+  ],
+  [
+    "V2xFac",
+    "Vehicle-2-X Facilities",
+    "184",
+    "AUTOSAR_SWS_V2XFacilities.pdf",
+    "Off-board Comm. Services"
+  ],
+  [
+    "V2xGn",
+    "Vehicle-2-X GeoNetworking",
+    "182",
+    "AUTOSAR_SWS_V2XGeoNetworking.pdf",
+    "Off-board Comm. Services"
+  ],
+  [
+    "V2xM",
+    "Vehicle-2-X Management",
+    "185",
+    "AUTOSAR_SWS_V2XManagement.pdf",
+    "Off-board Comm. Services"
+  ],
+  [
+    "Wdg",
+    "Watchdog Driver",
+    "102",
+    "AUTOSAR_SWS_WatchdogDriver.pdf",
+    "Microcontroller Drivers"
+  ],
+  [
+    "WdgIf",
+    "Watchdog Interface",
+    "043",
+    "AUTOSAR_SWS_WatchdogInterface.pdf",
+    "Onboard Device Abstraction"
+  ],
+  [
+    "WdgM",
+    "Watchdog Manager",
+    "013",
+    "AUTOSAR_SWS_WatchdogManager.pdf",
+    "System Services"
+  ],
+  [
+    "WEth",
+    "Wireless Ethernet Driver",
+    "087",
+    "AUTOSAR_SWS_WirelessEthernetDriver.pdf",
+    "Wireless Comm. Drivers"
+  ],
+  [
+    "WEthTrcv",
+    "Wireless Ethernet Transceiver Driver",
+    "074",
+    "AUTOSAR_SWS_WirelessEthernetTransceiverDriver.pdf",
+    "Wireless Comm. HW Abstraction"
+  ],
+  ["Xcp", "XCP", "212", "AUTOSAR_SWS_XCP.pdf", "Communication Services"],
+  ["Bfx", "BFx Library", "205", "AUTOSAR_SWS_BFXLibrary.pdf", "Libraries"],
+  [
+    "Bmc",
+    "BSWMulticore Library",
+    "214",
+    "AUTOSAR_SWS_BSWMulticoreLibrary.pdf",
+    "Libraries"
+  ],
+  ["Crc", "CRC Library", "201", "AUTOSAR_SWS_CRCLibrary.pdf", "Libraries"],
+  ["E2E", "E2E Library", "207", "AUTOSAR_SWS_E2ELibrary.pdf", "Libraries"],
+  ["EfX", "EFx Library", "208", "AUTOSAR_SWS_EFXLibrary.pdf", "Libraries"],
+  ["Ifl", "IFI Library", "209", "AUTOSAR_SWS_IFLLibrary.pdf", "Libraries"],
+  ["Ifx", "IFx Library", "213", "AUTOSAR_SWS_IFXLibrary.pdf", "Libraries"],
+  ["Mfl", "MFI Library", "210", "AUTOSAR_SWS_MFLLibrary.pdf", "Libraries"],
+  ["Mfx", "MFx Library", "211", "AUTOSAR_SWS_MFXLibrary.pdf", "Libraries"]
+]

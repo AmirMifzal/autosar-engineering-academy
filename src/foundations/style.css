@@ -1,0 +1,404 @@
+@import "tailwindcss";
+@import "../palette.css";
+:root {
+  font:
+    15px "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+.wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+header .wrap {
+  height: 68px;
+}
+strong,
+.progress,
+button,
+h3,
+.info,
+.controls,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+strong {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+em,
+label,
+.progress b,
+h3 > svg,
+strong svg,
+.good {
+  color: var(--brand);
+  font-style: normal;
+}
+strong em {
+  margin-left: -5px;
+  font-weight: 500;
+}
+svg:not(.react-flow__edges) {
+  width: 19px;
+  height: 19px;
+}
+strong svg:first-child {
+  width: 29px;
+  height: 29px;
+}
+.progress {
+  font-size: 13px;
+  color: var(--muted);
+}
+progress {
+  width: 114px;
+  height: 6px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--brand);
+}
+label,
+small,
+.entries,
+footer {
+  font:
+    12px Consolas,
+    monospace;
+  letter-spacing: 0.05em;
+}
+label {
+  letter-spacing: 0.13em;
+  font-weight: bold;
+}
+label span {
+  color: var(--muted);
+  margin: 0 5px;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  margin: 5px 0;
+}
+p,
+footer {
+  color: var(--muted);
+  line-height: 1.6;
+}
+nav {
+  margin: 22px 0;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+button {
+  cursor: pointer;
+  font-weight: 550;
+  transition: 0.2s;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+nav button {
+  padding: 13px 20px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+button:not(:disabled):hover,
+nav [aria-current] {
+  color: var(--brand);
+  background: var(--tint);
+}
+nav [aria-current] {
+  border-color: var(--brand);
+}
+.panels {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  gap: 20px;
+}
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+h3 {
+  padding: 0 22px;
+  height: 55px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+}
+h3 small,
+.controls,
+[role="switch"] {
+  margin-left: auto;
+}
+h3 small {
+  color: var(--muted);
+  background: var(--dim);
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 5px 8px;
+}
+.lit {
+  color: var(--brand);
+}
+.stage {
+  height: 314px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at center, var(--glass), transparent 72%),
+    linear-gradient(#31475c33 1px, transparent 1px),
+    linear-gradient(90deg, #31475c33 1px, transparent 1px), var(--bg);
+  background-size:
+    auto,
+    32px 32px,
+    32px 32px,
+    auto;
+}
+.stage .vehiclePreview {
+  height: 100%;
+}
+.info {
+  height: 86px;
+  padding: 0 24px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.info > svg {
+  color: var(--brand);
+}
+[role="switch"] {
+  font: bold 14px Consolas;
+  color: var(--muted);
+}
+i {
+  width: 52px;
+  padding: 4px;
+  border-radius: 30px;
+  background: var(--muted);
+}
+i:after {
+  display: block;
+  content: "";
+  background: white;
+  border-radius: 50%;
+  height: 22px;
+  width: 22px;
+  transition: 0.25s;
+}
+[aria-checked="true"] i {
+  background: var(--green);
+}
+[aria-checked="true"] i:after {
+  transform: translateX(22px);
+}
+.diagram {
+  height: 400px;
+  padding: 14px 16px;
+}
+.react-flow__node-default {
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.react-flow__handle {
+  opacity: 0;
+}
+.layer {
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+  border-left: 4px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 8%, var(--panel));
+  border-radius: 8px;
+  padding: 0 16px;
+  gap: 14px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 16px;
+}
+.layer svg,
+.layer b {
+  color: var(--tone);
+}
+.layer svg:first-child {
+  width: 24px;
+  height: 24px;
+}
+.layer b {
+  margin-left: auto;
+  font: bold 14px Consolas;
+}
+.layer small {
+  display: block;
+  color: var(--muted);
+  font: 14px "Segoe UI";
+}
+.layer.selected,
+.layer:hover {
+  border-color: var(--tone);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--tone) 25%, transparent);
+}
+.log,
+.detail {
+  margin-top: 18px;
+}
+.controls button,
+.choice button {
+  padding: 6px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.entries,
+.detail {
+  padding: 16px 22px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+.entries {
+  max-height: 180px;
+  overflow: auto;
+  background: var(--dim);
+  letter-spacing: 0;
+}
+.entries b {
+  display: inline-block;
+  width: 80px;
+  margin-left: 16px;
+}
+.entries span {
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  padding: 26px 0;
+}
+.exercise {
+  max-width: 720px;
+  margin: auto;
+  padding: 28px;
+}
+h2 {
+  font-size: 23px;
+  margin: 15px 0;
+}
+.choice {
+  width: 100%;
+  padding: 14px;
+  gap: 15px;
+  background: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 10px 0;
+  text-align: left;
+}
+.choice:disabled {
+  opacity: 1;
+}
+.good {
+  border-color: var(--brand);
+}
+.bad {
+  color: var(--caution);
+  border-color: currentColor;
+}
+.primary {
+  background: var(--green);
+  color: var(--on-action);
+  border-radius: 8px;
+  padding: 10px 18px;
+}
+.exercise .primary,
+.exercise p {
+  margin-top: 20px;
+}
+@media (max-width: 850px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    height: clamp(168px, 48vw, 314px);
+  }
+  .diagram {
+    height: min(90vw, 400px);
+  }
+  nav {
+    justify-content: space-between;
+  }
+  nav button {
+    padding: 10px 2px;
+    flex-direction: column;
+    font-size: 12px;
+  }
+  progress {
+    width: 52px;
+  }
+  .progress {
+    font-size: 0;
+    gap: 4px;
+  }
+  .progress b {
+    font-size: 13px;
+  }
+  .info {
+    height: auto;
+    min-height: 72px;
+    padding: 12px;
+  }
+  h3 {
+    padding: 0 12px;
+  }
+  .entries {
+    font-size: 12px;
+    padding: 12px;
+  }
+  .entries b {
+    width: 54px;
+    margin-left: 8px;
+  }
+  .exercise {
+    padding: 16px;
+  }
+}
+.layer {
+  pointer-events: auto;
+}
+
+button.primary:not(:disabled):hover {
+  background: var(--forest);
+  color: var(--on-action);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

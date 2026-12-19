@@ -1,0 +1,32 @@
+{
+  "name": "autosar-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "foundations": "node src/foundations/build.mjs",
+    "build": "tsc --noEmit && node src/foundations/build.mjs && vite build && node src/network/build.mjs && node src/pages.mjs",
+    "test": "node --test tests/*.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@xyflow/react": "^13.1.0",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "zustand": "^5.1.0"
+  }
+}

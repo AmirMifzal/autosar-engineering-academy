@@ -1,0 +1,392 @@
+{
+  "ecus": [
+    {
+      "id": "esc",
+      "tag": "ABS / ESC",
+      "name": "Brake controller",
+      "role": "Reads the brake pedal and wheel speeds. Publishes brake state and vehicle speed.",
+      "p": [-1.62, 0.88, 0.55],
+      "sample": "brake"
+    },
+    {
+      "id": "engine",
+      "tag": "Engine",
+      "name": "Powertrain ECU",
+      "role": "Coordinates fuel and torque using driver demand and sensor inputs.",
+      "p": [-1.96, 0.85, -0.26],
+      "sample": "torque"
+    },
+    {
+      "id": "gear",
+      "tag": "Gearbox",
+      "name": "Transmission ECU",
+      "role": "Controls shift timing and advertises the selected gear.",
+      "p": [-1.11, 0.63, -0.39],
+      "sample": "gear"
+    },
+    {
+      "id": "sas",
+      "tag": "Steering",
+      "name": "Steering angle sensor",
+      "role": "Measures steering wheel rotation for stability control.",
+      "p": [-0.45, 1, 0.55],
+      "sample": "steer"
+    },
+    {
+      "id": "cluster",
+      "tag": "Cluster",
+      "name": "Instrument cluster",
+      "role": "Displays warnings and driver information from CAN and Ethernet.",
+      "p": [-0.84, 1.07, 0.45],
+      "sample": "brake"
+    },
+    {
+      "id": "screen",
+      "tag": "Head unit",
+      "name": "Infotainment head unit",
+      "role": "Receives speed data as an application payload over UDP.",
+      "p": [-0.65, 1.03, -0.08],
+      "sample": "speedOut"
+    },
+    {
+      "id": "adas",
+      "tag": "ADAS",
+      "name": "Driver assistance ECU",
+      "role": "Publishes lane sensing information to the gateway.",
+      "p": [-0.43, 1.34, -0.12],
+      "sample": "lane"
+    },
+    {
+      "id": "gw",
+      "tag": "Gateway",
+      "name": "Central gateway ECU",
+      "role": "Forwards configured I-PDUs between CAN and Ethernet. The destination link supplies its own addressing.",
+      "p": [0.45, 0.77, -0.03],
+      "sample": "speed"
+    },
+    {
+      "id": "bcm",
+      "tag": "BCM",
+      "name": "Body control module",
+      "role": "Receives vehicle state on CAN and schedules body functions on its LIN subnetwork.",
+      "p": [0.92, 0.69, 0.53],
+      "sample": "brake"
+    },
+    {
+      "id": "door",
+      "tag": "Door",
+      "name": "Door and window node",
+      "role": "Controls the window motor on a scheduled LIN command.",
+      "p": [0.09, 0.81, 0.91],
+      "sample": "window"
+    },
+    {
+      "id": "mirror",
+      "tag": "Mirror",
+      "name": "Mirror node",
+      "role": "Controls mirror folding from a body command.",
+      "p": [-0.73, 1.04, -1.19],
+      "sample": "mirror"
+    },
+    {
+      "id": "lamp",
+      "tag": "Rear lamps",
+      "name": "Lighting node",
+      "role": "Drives the simulated rear lamp output requested by the BCM.",
+      "p": [2.45, 0.86, 0.64],
+      "sample": "light"
+    }
+  ],
+  "junctions": {
+    "junction": [-1.11, 0.79, 0.12]
+  },
+  "edges": [
+    {
+      "bus": "CAN",
+      "a": "engine",
+      "b": "gear",
+      "via": [[-1.7, 0.7, -0.34]]
+    },
+    {
+      "bus": "CAN",
+      "a": "esc",
+      "b": "junction",
+      "via": [[-1.46, 0.82, 0.26]]
+    },
+    {
+      "bus": "CAN",
+      "a": "gear",
+      "b": "junction",
+      "via": [[-1.16, 0.75, -0.15]]
+    },
+    {
+      "bus": "CAN",
+      "a": "junction",
+      "b": "cluster",
+      "via": [[-0.98, 0.93, 0.28]]
+    },
+    {
+      "bus": "CAN",
+      "a": "cluster",
+      "b": "sas",
+      "via": [[-0.64, 0.95, 0.48]]
+    },
+    {
+      "bus": "CAN",
+      "a": "junction",
+      "b": "gw",
+      "via": [
+        [-0.96, 0.78, 0.16],
+        [0.15, 0.68, 0.16]
+      ]
+    },
+    {
+      "bus": "CAN",
+      "a": "gw",
+      "b": "bcm",
+      "via": [[0.65, 0.67, 0.35]]
+    },
+    {
+      "bus": "LIN",
+      "a": "bcm",
+      "b": "door",
+      "via": [[0.77, 0.65, 0.91]]
+    },
+    {
+      "bus": "LIN",
+      "a": "bcm",
+      "b": "lamp",
+      "via": [
+        [1.15, 0.67, 0.84],
+        [2, 0.69, 0.82]
+      ]
+    },
+    {
+      "bus": "LIN",
+      "a": "bcm",
+      "b": "mirror",
+      "via": [
+        [0.95, 0.62, -0.67],
+        [0.65, 0.73, -0.94],
+        [-0.48, 0.77, -0.99]
+      ]
+    },
+    {
+      "bus": "Ethernet",
+      "a": "gw",
+      "b": "screen",
+      "via": [
+        [0.25, 0.76, -0.28],
+        [-0.44, 0.88, -0.29]
+      ]
+    },
+    {
+      "bus": "Ethernet",
+      "a": "gw",
+      "b": "cluster",
+      "via": [
+        [0.22, 0.84, -0.08],
+        [-0.42, 1, 0.04]
+      ]
+    },
+    {
+      "bus": "Ethernet",
+      "a": "gw",
+      "b": "adas",
+      "via": [
+        [0.32, 0.89, -0.54],
+        [-0.24, 1.26, -0.53]
+      ]
+    }
+  ],
+  "messages": {
+    "brake": {
+      "name": "BrakeStatus",
+      "bus": "CAN",
+      "address": "0x181",
+      "from": "esc",
+      "to": ["bcm", "cluster"],
+      "payload": "01 32 00 00 00 00 00 00",
+      "cycle": 10,
+      "signal": "Byte 0, bit 0 = 1 · pedal pressed",
+      "result": "Cluster warning on. BCM requests the rear lamps."
+    },
+    "light": {
+      "name": "RearLampCmd",
+      "bus": "LIN",
+      "address": "0x12",
+      "from": "bcm",
+      "to": ["lamp"],
+      "payload": "01 00",
+      "cycle": 20,
+      "signal": "Bit 0 = 1 · lamp request",
+      "result": "Rear lamps illuminated. Simplified teaching circuit."
+    },
+    "steer": {
+      "name": "SteeringAngle",
+      "bus": "CAN",
+      "address": "0x1A0",
+      "from": "sas",
+      "to": ["esc", "cluster"],
+      "payload": "C2 01 00 00 00 00 00 00",
+      "cycle": 10,
+      "signal": "0x01C2 × 0.1° = +45.0° · little endian",
+      "result": "ESC receives the angle. Cluster displays +45°."
+    },
+    "speed": {
+      "name": "VehicleSpeed",
+      "bus": "CAN",
+      "address": "0x280",
+      "from": "esc",
+      "to": ["gw"],
+      "payload": "20 1C 00 00 00 00 00 00",
+      "cycle": 20,
+      "signal": "0x1C20 × 0.01 = 72 km/h · little endian",
+      "result": "The gateway accepts the configured speed I-PDU."
+    },
+    "speedOut": {
+      "name": "SpeedDatagram",
+      "bus": "Ethernet",
+      "address": "UDP 30501",
+      "from": "gw",
+      "to": ["screen"],
+      "payload": "20 1C 00 00 00 00 00 00",
+      "cycle": 20,
+      "signal": "Same 8 bytes · UDP application payload",
+      "result": "Infotainment decodes 72 km/h. The CAN header stayed on CAN."
+    },
+    "torque": {
+      "name": "TorqueActual",
+      "bus": "CAN",
+      "address": "0x210",
+      "from": "engine",
+      "to": ["gear"],
+      "payload": "96 00 00 00 00 00 00 00",
+      "cycle": 10,
+      "signal": "0x0096 = 150 N·m",
+      "result": "Transmission receives the engine torque."
+    },
+    "gear": {
+      "name": "GearStatus",
+      "bus": "CAN",
+      "address": "0x211",
+      "from": "gear",
+      "to": ["cluster"],
+      "payload": "03 00 00 00",
+      "cycle": 50,
+      "signal": "Byte 0 = 3 · third gear",
+      "result": "Cluster displays gear 3."
+    },
+    "window": {
+      "name": "WindowCommand",
+      "bus": "LIN",
+      "address": "0x21",
+      "from": "bcm",
+      "to": ["door"],
+      "payload": "02 00",
+      "cycle": 40,
+      "signal": "02 · raise window",
+      "result": "Door node raises the window."
+    },
+    "mirror": {
+      "name": "MirrorCommand",
+      "bus": "LIN",
+      "address": "0x22",
+      "from": "bcm",
+      "to": ["mirror"],
+      "payload": "01 00",
+      "cycle": 40,
+      "signal": "01 · fold mirrors",
+      "result": "Mirror motor folds the housing."
+    },
+    "lane": {
+      "name": "LaneStatus",
+      "bus": "Ethernet",
+      "address": "UDP 30502",
+      "from": "adas",
+      "to": ["gw"],
+      "payload": "01 02 00 00",
+      "cycle": 50,
+      "signal": "01 · lane detected",
+      "result": "Gateway receives lane status."
+    }
+  },
+  "scenarios": [
+    {
+      "title": "Brake pedal",
+      "objective": "Brake pedal → cluster warning & rear lamps",
+      "frames": ["brake", "light"]
+    },
+    {
+      "title": "Steering input",
+      "objective": "Steering angle → ESC & cluster display",
+      "frames": ["steer"]
+    },
+    {
+      "title": "Gateway routing",
+      "objective": "Vehicle speed → CAN → gateway → infotainment",
+      "frames": ["speed", "speedOut"]
+    }
+  ],
+  "layers": {
+    "CAN": ["SWC", "RTE", "COM", "PduR", "CanIf", "CanDrv"],
+    "LIN": ["SWC", "RTE", "COM", "PduR", "LinIf", "LinDrv"],
+    "Ethernet": [
+      "SWC",
+      "RTE",
+      "COM",
+      "PduR",
+      "SoAd",
+      "TcpIp",
+      "EthIf",
+      "EthDrv"
+    ]
+  },
+  "modules": {
+    "SWC": ["Produces the signal value.", "Consumes the decoded signal."],
+    "RTE": [
+      "Transfers a typed value from the runnable to COM.",
+      "Makes the received value available to the runnable."
+    ],
+    "COM": [
+      "Packs the signal into its configured I-PDU.",
+      "Unpacks the I-PDU using the configured signal layout."
+    ],
+    "PduR": [
+      "Selects the configured transmit route for this I-PDU.",
+      "Forwards the received I-PDU to its upper layer."
+    ],
+    "CanIf": [
+      "Maps the PDU to a CAN identifier and controller.",
+      "Maps a received CAN frame to its configured Rx PDU."
+    ],
+    "CanDrv": [
+      "Loads a transmit object in the CAN controller.",
+      "Reports a received frame through the CAN interface."
+    ],
+    "LinIf": [
+      "The schedule selects this slot and the payload is supplied for transmission.",
+      "Passes the scheduled response to the upper layer."
+    ],
+    "LinDrv": [
+      "Commands the LIN controller to send the header and published response.",
+      "Receives the scheduled LIN frame."
+    ],
+    "SoAd": [
+      "Binds the I-PDU to a configured UDP socket route.",
+      "Delivers the socket payload to its configured PDU route."
+    ],
+    "TcpIp": [
+      "Encapsulates the payload in UDP and IP.",
+      "Processes IP and UDP headers for the receiving socket."
+    ],
+    "EthIf": [
+      "Selects the Ethernet controller for the frame.",
+      "Dispatches the frame by Ethernet type."
+    ],
+    "EthDrv": [
+      "Hands the frame to the Ethernet controller.",
+      "Reports a received Ethernet frame."
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+.academy {
+  /* Night palette. Signal traces have their own colors for identification. */
+  --bg: #121212;
+  --panel: #1e1e1e;
+  --nav: var(--panel);
+  --line: #3b3b3b;
+  --muted: #b6bdb9;
+  --ink: #f7f8f7;
+  --sub: #d0d5d2;
+  --dim: #292929;
+  --green: #2ecc71;
+  --forest: #65df97;
+  --red: #f0444e;
+  --on-action: #121212;
+  --cta-hover: #ff6971;
+  --brand: var(--green);
+  --mint: var(--brand);
+  --blue: #87b9ff;
+  --purple: #c5a8ff;
+  --teal: #67e6ed;
+  --plum: #ffa8dd;
+  --warning: #fcb94d;
+  --caution: var(--warning);
+  --tint: #193428;
+  --glass: #343936;
+  color-scheme: dark;
+}
+.academy.light {
+  color-scheme: light;
+  --bg: #f8f9fa;
+  --panel: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #5a626a;
+  --sub: var(--muted);
+  --line: #e2e5e9;
+  --dim: var(--bg);
+  --green: #00873e;
+  --forest: #006b31;
+  --red: #e61e2a;
+  --on-action: #ffffff;
+  --cta-hover: #c61421;
+  --brand: var(--forest);
+  --warning: #d97706;
+  --caution: #924900;
+  --blue: #2563eb;
+  --purple: #7144af;
+  --teal: #006a78;
+  --plum: #982476;
+  --tint: #e8f5ed;
+  --glass: #d2e9dc;
+}

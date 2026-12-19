@@ -1,0 +1,395 @@
+.toolbar {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.toolbar input[type="search"] {
+  flex: 1;
+  min-width: 92px;
+}
+.toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.scroll {
+  overflow: auto;
+  max-height: 330px;
+}
+.tall {
+  max-height: 665px;
+}
+table {
+  width: 100%;
+  font: 12px var(--font);
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 10px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  position: sticky;
+  top: 0;
+  color: var(--muted);
+  background: var(--nav);
+  z-index: 2;
+  font-weight: 400;
+}
+tr[tabindex] {
+  cursor: pointer;
+}
+tr[tabindex]:hover,
+tr[aria-selected="true"] {
+  background: var(--dim);
+}
+.kv,
+.param,
+.check,
+.dtc {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.kv b {
+  min-width: 20%;
+}
+.kv code {
+  color: var(--blue);
+  text-align: right;
+}
+.bitrow,
+.segments {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+.bitrow div,
+.segments i {
+  flex: 1;
+  background: var(--dim);
+  text-align: center;
+  border-radius: 6px;
+  padding: 6px 0;
+}
+.segments i {
+  padding: 3px;
+}
+.segments i.fail {
+  background: var(--warning);
+}
+.dtc button {
+  width: 100%;
+}
+pre,
+.terminal,
+.snapshot {
+  background: var(--dim);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  padding: 16px;
+  line-height: 1.85;
+  margin: 14px 0;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.snapshot code {
+  display: block;
+}
+.terminal {
+  min-height: 165px;
+  max-height: 330px;
+  overflow: auto;
+  font-family: var(--font);
+}
+.terminal > div {
+  border-bottom: 1px solid var(--line);
+  padding: 5px;
+}
+.terminal small {
+  color: var(--muted);
+}
+.route {
+  padding: 10px;
+}
+.route button,
+.seq,
+.toc button,
+.choice {
+  width: 100%;
+  border-radius: 8px;
+  padding: 13px;
+  gap: 13px;
+  font-size: 13px;
+}
+.route button span:nth-child(2) {
+  flex: 1;
+}
+.route code {
+  font-size: 12px;
+  max-width: 38%;
+}
+.focus,
+.seq:hover,
+.row:hover,
+.route button:hover,
+.toc button:hover {
+  background: var(--dim);
+}
+.focus {
+  box-shadow: inset 3px 0 var(--brand);
+}
+.param {
+  display: grid;
+  grid-template-columns: 1fr 90px 34px;
+  align-items: center;
+  gap: 10px;
+}
+.param small,
+.check small {
+  margin-top: 5px;
+}
+.track {
+  display: grid;
+  grid-template-columns: 95px repeat(40, minmax(0, 1fr));
+  gap: 1px;
+  margin: 9px 0;
+}
+.track button {
+  border-radius: 3px;
+  background: var(--dim);
+  height: 28px;
+}
+.task {
+  padding: 10px 0;
+}
+.split {
+  grid-template-columns: minmax(220px, 29%) minmax(0, 1fr);
+}
+.toc {
+  padding: 9px;
+}
+.toc code,
+.seq code {
+  font-size: 12px;
+  color: var(--muted);
+}
+.reader {
+  font-size: 15px;
+  padding: clamp(20px, 3vw, 40px);
+}
+.reader p {
+  line-height: 1.85;
+  max-width: 87ch;
+}
+.reader h2 {
+  margin: 22px 0;
+}
+.deep,
+.result {
+  padding: 15px 18px;
+  background: var(--dim);
+  border-radius: 8px;
+  margin: 14px 0;
+}
+.choice {
+  margin: 5px 0;
+  font-size: 14px;
+}
+.choice:disabled {
+  opacity: 1;
+}
+.module {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+}
+.module button:first-child {
+  width: 100%;
+  flex: 1;
+  font-size: 13px;
+  color: var(--sub);
+}
+.module h4 {
+  margin: 8px 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+.arch {
+  border-radius: 7px;
+  margin: 8px 0;
+  padding: 10px 14px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+  font-size: 13px;
+}
+.arch b {
+  width: 115px;
+}
+.arch button,
+.flowstrip > * {
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+  border-radius: 6px;
+}
+.layer0 {
+  --accent: var(--brand);
+}
+.layer1 {
+  --accent: var(--blue);
+}
+.layer2 {
+  --accent: var(--purple);
+}
+.layer3 {
+  --accent: var(--teal);
+}
+.flowstrip {
+  margin: 18px 0;
+  gap: 20px;
+}
+.flowstrip > * {
+  position: relative;
+  font: 13px var(--font);
+  color: var(--sub);
+}
+.flowstrip > * + *:before {
+  content: "→";
+  position: absolute;
+  left: -17px;
+  color: var(--brand);
+}
+.seq b {
+  min-width: 65px;
+}
+.seq {
+  transition: all 0.25s;
+}
+.symbols {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-height: 225px;
+  overflow: auto;
+}
+.symbols a {
+  font: 12px var(--font);
+  background: var(--dim);
+  padding: 6px;
+  border-radius: 4px;
+}
+.banner {
+  border-inline-start: 4px solid var(--blue);
+}
+.banner.complete {
+  border-inline-start-color: var(--green);
+}
+.banner:not(.complete) b {
+  color: var(--blue);
+}
+.banner p {
+  margin-bottom: 0;
+}
+.scroll p,
+.searchBox p {
+  padding: 0 20px;
+}
+@media (min-width: 921px) {
+  .miniNav {
+    --side: 72px;
+  }
+  .miniNav aside span,
+  .miniNav .group,
+  .miniNav aside small {
+    display: none;
+  }
+  .miniNav .navbody button {
+    justify-content: center;
+  }
+  .miniNav .navbody > div {
+    margin-bottom: 17px;
+  }
+}
+@media (max-width: 1170px) {
+  .two.can {
+    grid-template-columns: 1fr;
+  }
+  .academy {
+    --side: 204px;
+  }
+  .brand {
+    padding: 0 11px;
+  }
+  .searchButton kbd,
+  .crumb {
+    display: none;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr);
+  }
+  .pad {
+    padding: 17px;
+  }
+  .legend {
+    width: 188px;
+  }
+  .course {
+    padding: 17px;
+  }
+  .cards,
+  .two,
+  .hero {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.swim {
+  max-width: 100%;
+  overflow: auto;
+  background: var(--bg);
+  margin: 16px 0;
+  border-radius: 8px;
+}
+.swim text {
+  fill: var(--ink);
+  font: 12px var(--font);
+  text-anchor: middle;
+}
+.swim svg {
+  display: block;
+}
+.seq {
+  overflow-wrap: anywhere;
+}
+.seq b {
+  overflow-wrap: anywhere;
+}
+.swim + .flowstrip {
+  display: none;
+}
+
+.kv span {
+  overflow-wrap: anywhere;
+}
+.flowstrip > span {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.symbols a {
+  max-width: 100%;
+}
+.seq span {
+  min-width: 0;
+}

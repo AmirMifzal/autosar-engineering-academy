@@ -1,0 +1,508 @@
+/* The content column measures up to 1320px inside its gutters. */
+@media (min-width: 921px) {
+  .academy main[data-page="16"] {
+    --gutter: clamp(20px, 2vw, 32px);
+    padding: 22px var(--gutter) 16px;
+    max-width: calc(1320px + 2 * var(--gutter));
+    gap: 17px;
+  }
+}
+header .release {
+  background: var(--tint);
+  color: var(--brand);
+  font:
+    650 11px/1.5 Inter,
+    sans-serif;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--panel));
+}
+.academy aside .navbody .group {
+  font-size: 11.5px;
+  letter-spacing: 1.45px;
+  color: var(--sub);
+  font-weight: 730;
+  padding-block: 13px 7px;
+}
+.academy .navbody > div:first-child .group {
+  padding-top: 4px;
+}
+.navbody > div + div {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+.miniNav:not(.drawer) .navbody > div + div {
+  padding-top: 10px;
+}
+.academy .dashhero {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 43% 57%;
+  grid-template-rows: auto;
+  min-height: 0;
+  gap: 0;
+  padding: 0 1.6% 0 3.65%;
+}
+.intro {
+  width: auto;
+  padding-block: 27px;
+}
+.intro .eyebrow {
+  gap: 8px;
+}
+.intro .eyebrow svg {
+  width: 17px;
+  height: 17px;
+}
+.intro h1 {
+  margin-top: 10px;
+  font-size: clamp(35px, 3.55vw, 52px);
+}
+.intro p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  max-width: 390px;
+  margin: 9px 0 21px;
+}
+.launchLinks .primary {
+  gap: 12px;
+}
+.launchLinks button {
+  min-height: 46px;
+  white-space: nowrap;
+}
+.launchLinks .btn {
+  min-height: 46px;
+  gap: 8px;
+  padding-inline: 15px;
+}
+.dashhero .showcar {
+  position: relative;
+  inset: auto;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 604px);
+  margin: 0;
+  aspect-ratio: 620 / 340;
+  isolation: isolate;
+}
+.showcar span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--brand);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--line));
+  font-size: 12px;
+  font-weight: 680;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+  padding: 4px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px #0001;
+}
+.progressStrip {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: center;
+  min-height: 62px;
+  padding-block: 9px;
+}
+.progressStrip h3 {
+  border: none;
+  padding-inline: 24px;
+  min-height: 0;
+}
+.progressStrip > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  font-weight: 510;
+}
+.progressStrip > div svg {
+  color: var(--brand);
+  width: 17px;
+}
+.progressStrip strong {
+  color: var(--ink);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.sectiontitle {
+  margin-block: 3px -3px;
+}
+.courseCards .course {
+  position: relative;
+  padding: 18px 20px;
+}
+.courseCards .recommended {
+  border-color: color-mix(in srgb, var(--green) 65%, var(--panel));
+  box-shadow: inset 0 3px var(--green);
+}
+.courseCards .course .between:first-child {
+  flex-wrap: nowrap;
+}
+.courseCards .nextBadge {
+  border-radius: 5px;
+  background: var(--green);
+  color: var(--on-action);
+  font-size: 11px;
+  font-weight: 660;
+  line-height: 1.4;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.courseCards .course h4 {
+  margin: 14px 0 17px;
+}
+.dashboardLower {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+.dashboardLower h3 {
+  min-height: 53px;
+}
+.homeMissions {
+  display: grid;
+  grid-template-rows: auto repeat(3, 1fr);
+}
+.homeMissions .row {
+  padding-block: 13px;
+  gap: 12px;
+}
+.homeMissions .row span {
+  font-size: 14px;
+  font-weight: 610;
+}
+.homeMissions .row small {
+  line-height: 1.5;
+  margin-top: 3px;
+  font-size: 12.5px;
+}
+.missionNumber {
+  display: grid;
+  place-items: center;
+  background: var(--dim);
+  color: var(--brand);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: 12px var(--font);
+  height: 34px;
+  width: 34px;
+  flex: none;
+}
+.missionNumber svg.lucide {
+  color: var(--brand);
+}
+.homeMissions .row code {
+  white-space: nowrap;
+}
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 15px 19px;
+}
+.quickGrid button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-weight: 580;
+  border-radius: 7px;
+  min-height: 51px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.quickGrid button:hover {
+  border-color: var(--green);
+  background: var(--tint);
+}
+.quickGrid button svg:first-child {
+  color: var(--brand);
+}
+.quickGrid button svg:last-child {
+  margin-left: auto;
+  width: 15px;
+  color: var(--muted);
+}
+.homeBookmarks {
+  border-top: 1px solid var(--line);
+  padding: 14px 19px;
+}
+.homeBookmarks h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--brand);
+  font-weight: 650;
+}
+.emptyBookmarks,
+.bookmarkList {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.emptyBookmarks small {
+  font-size: 13px;
+}
+.bookmarkList {
+  justify-content: start;
+}
+.homeBookmarks .link {
+  min-height: 28px;
+}
+.dashboardLower button:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 741px) and (max-width: 1110px) {
+  .academy .dashhero {
+    grid-template-columns: 45% 55%;
+    padding-left: 2.7%;
+  }
+  .intro {
+    padding-block: 23px;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+  .launchLinks {
+    gap: 9px;
+  }
+  .launchLinks .primary,
+  .launchLinks .btn {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .launchLinks .btn svg {
+    display: none;
+  }
+  .dashhero .showcar span {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+  .progressStrip h3 {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+  .progressStrip > div {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .courseCards .course {
+    padding: 15px 13px;
+  }
+  .courseCards .course .between:first-child {
+    gap: 6px;
+  }
+  .courseCards .course .between:first-child small {
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+  .courseCards .badge {
+    width: 31px;
+    height: 31px;
+  }
+  .courseCards .badge svg {
+    width: 20px;
+  }
+  .courseCards .nextBadge {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  .dashboardLower {
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dashboardLower h3,
+  .homeMissions .row,
+  .homeBookmarks,
+  .quickGrid {
+    padding-inline: 13px;
+  }
+  .quickGrid {
+    gap: 7px;
+  }
+  .quickGrid button {
+    font-size: 12px;
+    gap: 6px;
+    padding: 8px;
+  }
+  .homeMissions .row {
+    gap: 8px;
+  }
+}
+@media (min-width: 921px) and (max-width: 988px) {
+  .launchLinks .primary svg,
+  .quickGrid button svg:last-child {
+    display: none;
+  }
+  .courseCards .recommended .between:first-child > svg {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .academy .dashhero {
+    padding: 19px 17px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .intro {
+    display: contents;
+  }
+  .intro h1 {
+    margin: 8px 0 5px;
+    font-size: clamp(29px, 8vw, 38px);
+  }
+  .intro p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.52;
+    max-width: 440px;
+  }
+  .dashhero .showcar {
+    margin: 7px auto 4px;
+    width: min(100%, 420px);
+  }
+  .dashhero .showcar span {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .showcar .previewPins path {
+    stroke-width: 1.1;
+  }
+  .showcar .previewPins .wireBack {
+    stroke-width: 2.6;
+  }
+  .launchLinks {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    margin-top: 10px;
+    gap: 10px;
+  }
+  .launchLinks .primary,
+  .launchLinks .btn {
+    padding-inline: 6px;
+    gap: 5px;
+    width: auto;
+    font-size: 13px;
+    min-height: 46px;
+  }
+  .launchLinks .btn svg {
+    display: none;
+  }
+  .progressStrip {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 11px 0;
+  }
+  .progressStrip h3,
+  .progressStrip > div svg {
+    display: none;
+  }
+  .progressStrip > div {
+    flex-direction: column-reverse;
+    gap: 1px;
+    line-height: 1.4;
+    font-size: 12px;
+  }
+  .progressStrip > div:first-of-type {
+    border: none;
+  }
+  .courseCards .course {
+    padding: 15px;
+  }
+  .courseCards .course .between:first-child {
+    gap: 7px;
+  }
+  .courseCards .course .between:first-child small {
+    letter-spacing: 0.5px;
+    font-size: 11px;
+  }
+  .courseCards .nextBadge {
+    padding: 4px 7px;
+  }
+  .dashboardLower {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .homeMissions .row {
+    gap: 8px;
+  }
+  .homeMissions .row code {
+    font-size: 11px;
+  }
+  .homeMissions .row > svg {
+    display: none;
+  }
+  .quickGrid,
+  .homeBookmarks {
+    padding: 13px;
+  }
+  .quickGrid button {
+    gap: 6px;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .quickArea .link {
+    min-height: 44px;
+  }
+}
+@media (min-width: 600px) and (max-width: 740px) {
+  .academy .dashhero {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    grid-template-rows: auto auto auto auto;
+  }
+  .dashhero .showcar {
+    grid-column: 2;
+    grid-row: 1/5;
+  }
+  .intro h1 {
+    font-size: 30px;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+  .launchLinks {
+    grid-template-columns: 1fr;
+    margin-right: 12px;
+  }
+}
+@media (min-width: 535px) and (max-width: 599px) {
+  .courseCards {
+    grid-auto-columns: min(65%, 314px);
+  }
+}
+@media (max-width: 390px) {
+  .quickGrid button svg:last-child {
+    display: none;
+  }
+  .launchLinks .primary,
+  .launchLinks .btn {
+    font-size: 12px;
+  }
+}
+@media (max-width: 352px) {
+  .launchLinks .primary svg {
+    display: none;
+  }
+  .courseCards .recommended .between:first-child > svg {
+    display: none;
+  }
+  .courseCards .nextBadge {
+    font-size: 10px;
+  }
+}

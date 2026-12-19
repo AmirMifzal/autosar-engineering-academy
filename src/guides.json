@@ -1,0 +1,800 @@
+{
+  "Adc": [
+    "Sample analog sensor voltage",
+    "Timer,Channel group",
+    "Convert group and place results in the configured buffer",
+    "Raw samples,Sensor SWC",
+    "resolution and buffer lifetime"
+  ],
+  "Arti": [
+    "Make runtime execution observable",
+    "OS,Trace point",
+    "Expose execution context to tooling",
+    "Trace event,Profiler",
+    "hook availability"
+  ],
+  "BswM": [
+    "Coordinate ECU mode changes",
+    "ComM,Mode indication",
+    "Evaluate a rule and dispatch its configured action list",
+    "Group control,Com",
+    "rule priority and evaluation timing"
+  ],
+  "SchM": [
+    "Coordinate scheduled BSW work",
+    "OS,Task activation",
+    "Dispatch configured main functions and provide exclusive areas",
+    "Run opportunity,BSW",
+    "task period and locking"
+  ],
+  "BndM": [
+    "Coordinate bulk nonvolatile data",
+    "Application,Data set",
+    "Organise related data for storage",
+    "Bulk job,Memory stack",
+    "block grouping"
+  ],
+  "Mirror": [
+    "Observe traffic on another network",
+    "CanIf,Observed frame",
+    "Select and format traffic for a mirror destination",
+    "Mirror data,Monitor",
+    "source and destination selection"
+  ],
+  "Can": [
+    "Drive the CAN controller",
+    "CanIf,Hardware object + ID + bytes",
+    "Load a transmit mailbox and report completion",
+    "Data frame,CAN bus",
+    "clock and bit timing"
+  ],
+  "CanIf": [
+    "Hide controller-specific CAN hardware",
+    "PduR,Tx PDU handle + bytes",
+    "Resolve the CAN ID and hardware transmit handle",
+    "Write request,Can",
+    "Tx mapping and controller mode"
+  ],
+  "CanNm": [
+    "Coordinate network sleep on CAN",
+    "Nm,Network request",
+    "Exchange NM messages and supervise peer activity",
+    "Network state,Nm",
+    "NM timers and node ID"
+  ],
+  "CanSM": [
+    "Manage CAN communication state",
+    "ComM,Channel mode request",
+    "Coordinate controller and transceiver changes and bus-off recovery",
+    "Mode indication,ComM",
+    "recovery timers and callbacks"
+  ],
+  "CanTrcv": [
+    "Control the physical CAN transceiver",
+    "CanSM,Mode request",
+    "Drive the transceiver control interface",
+    "Mode feedback,CanIf",
+    "standby pins and wake flags"
+  ],
+  "CanTp": [
+    "Carry diagnostic payloads across short CAN frames",
+    "PduR,Long diagnostic response",
+    "Segment into first and consecutive frames respecting flow control",
+    "Frame payloads,CanIf",
+    "addressing and separation time"
+  ],
+  "Com": [
+    "Translate application signals into network data",
+    "RTE,LowBeamReq boolean",
+    "Update the signal field and apply configured transmission policy",
+    "Packed I-PDU,PduR",
+    "bit position and I-PDU group"
+  ],
+  "ComXf": [
+    "Serialize application data for COM",
+    "RTE,Structured values",
+    "Map typed fields to the agreed byte layout",
+    "Serialized data,Transformer chain",
+    "layout and alignment"
+  ],
+  "ComM": [
+    "Arbitrate communication needs",
+    "SWC,User mode request",
+    "Combine channel requests and inhibitions",
+    "Network mode request,CanSM",
+    "user-channel mapping"
+  ],
+  "CDD": [
+    "Integrate specialized hardware behavior",
+    "RTE,Custom request",
+    "Execute a project-specific low-level function",
+    "Hardware command,Peripheral",
+    "register ownership and timing"
+  ],
+  "CorTst": [
+    "Detect CPU core faults",
+    "Supervisor,Test interval",
+    "Run a configured core test",
+    "Result,Safety monitor",
+    "test coverage and execution window"
+  ],
+  "Crypto": [
+    "Execute a cryptographic job",
+    "CryIf,Job descriptor",
+    "Select an implementation and use a provisioned key",
+    "Job result,CryIf",
+    "key permissions and primitive"
+  ],
+  "CryIf": [
+    "Decouple cryptographic clients from drivers",
+    "Csm,Job",
+    "Route by channel and driver object",
+    "Routed job,Crypto",
+    "channel mapping"
+  ],
+  "Csm": [
+    "Provide cryptographic services",
+    "SecOC,Authentication request",
+    "Select a configured job and dispatch it",
+    "Crypto job,CryIf",
+    "job and key references"
+  ],
+  "Det": [
+    "Report development and runtime errors",
+    "BSW,Module and error identifiers",
+    "Forward error context to configured hooks",
+    "Report,Debug tool",
+    "reporting switches"
+  ],
+  "Dcm": [
+    "Serve diagnostic requests",
+    "PduR,UDS service payload",
+    "Check service availability and dispatch a handler",
+    "Response bytes,PduR",
+    "session and access rules"
+  ],
+  "Dem": [
+    "Track and remember diagnostic events",
+    "Monitor,Failure sample",
+    "Debounce reports and apply event storage rules",
+    "DTC status,Dcm",
+    "operation cycle and enable conditions"
+  ],
+  "Dlt": [
+    "Collect diagnostic logs",
+    "Application,Log entry",
+    "Filter by context and severity",
+    "Trace record,Trace client",
+    "log levels"
+  ],
+  "DoIP": [
+    "Carry diagnostic messages over IP",
+    "SoAd,Diagnostic packet",
+    "Check routing activation and logical addressing",
+    "UDS payload,PduR",
+    "address and socket mapping"
+  ],
+  "Dio": [
+    "Drive or sample digital pins",
+    "IoHwAb,Lamp enable level",
+    "Read or write the selected pin or port",
+    "Electrical level,Output stage",
+    "pin direction and polarity"
+  ],
+  "E2EXf": [
+    "Integrate data protection with RTE transformations",
+    "RTE,Serialized data",
+    "Run configured profile protection or verification",
+    "Protected data,Communication path",
+    "transformer order"
+  ],
+  "EcuM": [
+    "Manage ECU lifecycle",
+    "Reset logic,Wake reason",
+    "Coordinate startup and validated wakeup handling",
+    "Initialization actions,BSW",
+    "wakeup source validation"
+  ],
+  "Ea": [
+    "Hide EEPROM layout",
+    "MemIf,Logical block",
+    "Translate logical access to EEPROM storage",
+    "Memory job,Eep",
+    "address boundaries"
+  ],
+  "Eep": [
+    "Operate EEPROM hardware",
+    "Ea,Address and data",
+    "Perform physical read or write operations",
+    "Job result,Ea",
+    "page boundaries"
+  ],
+  "Eth": [
+    "Manage Ethernet controller buffers",
+    "EthIf,Frame request",
+    "Prepare DMA descriptors and submit the frame",
+    "Ethernet frame,MAC",
+    "descriptor lifetime"
+  ],
+  "EthIf": [
+    "Abstract Ethernet controllers",
+    "TcpIp,Frame payload",
+    "Select controller and frame addressing",
+    "Transmit request,Eth",
+    "VLAN and controller"
+  ],
+  "EthSM": [
+    "Coordinate Ethernet network availability",
+    "ComM,Communication request",
+    "Reconcile link and TCP/IP states",
+    "Mode indication,ComM",
+    "link versus IP availability"
+  ],
+  "EthSwt": [
+    "Configure Ethernet switching",
+    "EthIf,Port setting",
+    "Apply forwarding and port rules",
+    "Switch state,Ethernet switch",
+    "VLAN membership"
+  ],
+  "EthTrcv": [
+    "Control Ethernet physical link",
+    "EthIf,PHY mode",
+    "Configure physical transceiver and read link status",
+    "Link state,EthIf",
+    "PHY addressing"
+  ],
+  "Fls": [
+    "Program flash memory",
+    "Fee,Physical address",
+    "Erase or program aligned flash regions",
+    "Job status,Fee",
+    "sector alignment"
+  ],
+  "Fee": [
+    "Emulate EEPROM in flash",
+    "MemIf,Block write",
+    "Map logical blocks to flash records and manage reuse",
+    "Flash job,Fls",
+    "free space and erase time"
+  ],
+  "FlsTst": [
+    "Check flash integrity",
+    "Supervisor,Test interval",
+    "Check regions against expected signatures",
+    "Test result,Monitor",
+    "reference signature"
+  ],
+  "FrArTp": [
+    "Segment data for AUTOSAR FlexRay transport",
+    "PduR,Large SDU",
+    "Partition data into transport units",
+    "Segment,FrIf",
+    "peer protocol selection"
+  ],
+  "Fr": [
+    "Control FlexRay hardware",
+    "FrIf,Slot payload",
+    "Configure controller buffers for scheduled transmission",
+    "Frame,FlexRay bus",
+    "cycle and slot"
+  ],
+  "FrIf": [
+    "Abstract FlexRay communication",
+    "PduR,I-PDU",
+    "Associate data with communication jobs",
+    "Slot request,Fr",
+    "job list timing"
+  ],
+  "FrTp": [
+    "Implement ISO FlexRay transport",
+    "PduR,Large SDU",
+    "Handle segmentation and flow control",
+    "Transport unit,FrIf",
+    "buffer size"
+  ],
+  "FrNm": [
+    "Coordinate FlexRay network availability",
+    "Nm,Network request",
+    "Track NM activity over cycles",
+    "Network state,Nm",
+    "cycle alignment"
+  ],
+  "FrSM": [
+    "Control FlexRay startup",
+    "ComM,Channel request",
+    "Coordinate cluster startup and synchronization",
+    "Mode indication,ComM",
+    "startup timeout"
+  ],
+  "FrTrcv": [
+    "Drive the FlexRay transceiver",
+    "FrIf,Physical mode",
+    "Change transceiver mode",
+    "Status,FrIf",
+    "channel wiring"
+  ],
+  "FiM": [
+    "Decide if a function may run",
+    "SWC,Function ID",
+    "Evaluate configured event dependencies",
+    "Permission,SWC",
+    "event masks"
+  ],
+  "Gpt": [
+    "Provide timer intervals",
+    "BSW,Timer ticks",
+    "Set a timer and notify on expiry",
+    "Timeout,Client",
+    "clock divider"
+  ],
+  "Icu": [
+    "Measure sensor edge timing",
+    "Sensor,Edge",
+    "Capture timer value or pulse duration",
+    "Period,SWC",
+    "edge polarity"
+  ],
+  "IdsM": [
+    "Collect security events",
+    "Sensor,Security event",
+    "Filter and qualify records",
+    "Qualified event,Security reporter",
+    "rate limits"
+  ],
+  "IoHwAb": [
+    "Hide pin and sensor wiring",
+    "RTE,Logical lamp request",
+    "Map a physical quantity to its hardware channel",
+    "Channel level,Dio",
+    "channel mapping"
+  ],
+  "Comtype": [
+    "Share communication data types",
+    "Header,Type declaration",
+    "Define PDU handles and data descriptors",
+    "Consistent types,Compiler",
+    "type compatibility"
+  ],
+  "Compiler": [
+    "Isolate compiler conventions",
+    "Build,Declaration macro",
+    "Expand compiler-specific qualifiers",
+    "Declaration,Compiler",
+    "toolchain definitions"
+  ],
+  "MemMap": [
+    "Place objects in linker sections",
+    "Source,Section markers",
+    "Translate paired start and stop markers",
+    "Section selection,Linker",
+    "unbalanced markers"
+  ],
+  "Platform": [
+    "Define platform data types",
+    "Toolchain,Data model",
+    "Express CPU-specific integer sizes",
+    "Types,Compiler",
+    "width assumptions"
+  ],
+  "Std": [
+    "Share standard return types",
+    "Header,Type reference",
+    "Supply common types and return conventions",
+    "Declaration,Compiler",
+    "inconsistent includes"
+  ],
+  "IpduM": [
+    "Share one PDU between variants",
+    "PduR,Static and dynamic fields",
+    "Select dynamic layout with a selector",
+    "Multiplexed payload,PduR",
+    "selector value"
+  ],
+  "KeyM": [
+    "Manage key and certificate lifecycle",
+    "Provisioning,Certificate",
+    "Process configured key material and validation",
+    "Status,Application",
+    "certificate chain"
+  ],
+  "LdCom": [
+    "Transfer large application data",
+    "RTE,Large data buffer",
+    "Expose the data through configured transfer callbacks",
+    "SDU,PduR",
+    "buffer ownership"
+  ],
+  "Lin": [
+    "Execute LIN controller transfers",
+    "LinIf,Frame slot",
+    "Control header and response processing",
+    "Frame status,LinIf",
+    "baud rate"
+  ],
+  "LinIf": [
+    "Coordinate LIN schedules and transport",
+    "LinSM,Schedule selection",
+    "Execute slots and support LIN transport processing via LinTp",
+    "Frame job,Lin",
+    "diagnostic schedule"
+  ],
+  "LinSM": [
+    "Manage LIN modes",
+    "ComM,Mode request",
+    "Coordinate wakeup and schedule changes",
+    "Mode indication,ComM",
+    "confirmation timing"
+  ],
+  "LinTrcv": [
+    "Control a LIN physical interface",
+    "LinIf,Wake request",
+    "Change transceiver mode",
+    "Status,LinIf",
+    "wake source"
+  ],
+  "Mcu": [
+    "Prepare microcontroller resources",
+    "EcuM,Clock configuration",
+    "Configure clocks and reset-related services",
+    "Clock tree,Peripheral",
+    "PLL readiness"
+  ],
+  "MemIf": [
+    "Offer uniform logical memory access",
+    "NvM,Device and block ID",
+    "Select the configured memory abstraction",
+    "Block job,Fee or Ea",
+    "device index"
+  ],
+  "MemAcc": [
+    "Route memory address areas",
+    "Upper layer,Logical address",
+    "Resolve address area and underlying device",
+    "Memory request,Mem",
+    "area mapping"
+  ],
+  "Mem": [
+    "Operate a configured memory device",
+    "MemAcc,Memory job",
+    "Perform low-level operations",
+    "Completion,MemAcc",
+    "device geometry"
+  ],
+  "Nm": [
+    "Abstract bus-specific network management",
+    "ComM,Network intent",
+    "Dispatch request to matching bus NM",
+    "Network request,CanNm",
+    "channel reference"
+  ],
+  "NvM": [
+    "Manage persistent ECU data",
+    "SWC,RAM block",
+    "Queue a block job and supervise integrity and completion",
+    "Storage request,MemIf",
+    "permanent RAM address and status"
+  ],
+  "Ocu": [
+    "Schedule output edges",
+    "Client,Compare value",
+    "Match the hardware timer against the target",
+    "Pin transition,Actuator",
+    "wraparound"
+  ],
+  "Os": [
+    "Schedule software execution",
+    "Alarm,Task activation",
+    "Dispatch ready tasks according to configured priorities",
+    "Execution time,Task",
+    "priority and activation limit"
+  ],
+  "PduR": [
+    "Forward PDUs between modules",
+    "Com,Source PDU handle",
+    "Resolve routing paths without interpreting signal bits",
+    "Destination PDU,CanIf",
+    "destination reference and group"
+  ],
+  "Port": [
+    "Assign pin functions",
+    "Startup,Pin configuration",
+    "Set multiplexing and direction",
+    "Configured pin,Peripheral",
+    "alternate function"
+  ],
+  "Pwm": [
+    "Generate a duty-controlled waveform",
+    "IoHwAb,Duty request",
+    "Update timer compare output",
+    "PWM,Actuator",
+    "duty scaling"
+  ],
+  "RamTst": [
+    "Check RAM integrity",
+    "Supervisor,Test block",
+    "Exercise memory cells according to test policy",
+    "Status,Monitor",
+    "destructive testing range"
+  ],
+  "Rte": [
+    "Connect typed component interfaces",
+    "SWC,Port access",
+    "Resolve generated local buffer or network binding",
+    "Value,Receiver or COM",
+    "port mapping"
+  ],
+  "J1939Dcm": [
+    "Serve heavy vehicle diagnostics",
+    "Network,Diagnostic message",
+    "Handle J1939 diagnostic parameter groups",
+    "Diagnostic data,Tester",
+    "PGN support"
+  ],
+  "J1939Nm": [
+    "Manage J1939 network identity",
+    "Network,Address claim",
+    "Resolve node addressing",
+    "Address state,Network",
+    "NAME uniqueness"
+  ],
+  "J1939Rm": [
+    "Process J1939 requests",
+    "Network,Requested PGN",
+    "Dispatch to a registered provider",
+    "Parameter group,Network",
+    "PGN routing"
+  ],
+  "J1939Tp": [
+    "Move long J1939 messages",
+    "PduR,Large parameter group",
+    "Segment and supervise transport",
+    "Data packets,CanIf",
+    "connection timing"
+  ],
+  "SecOC": [
+    "Authenticate onboard data",
+    "PduR,Authentic payload",
+    "Apply freshness and cryptographic processing",
+    "Secured PDU,PduR",
+    "freshness synchronization"
+  ],
+  "Sd": [
+    "Discover SOME/IP services",
+    "Service,Offer or find",
+    "Match service instances and supervise lifetimes",
+    "Availability,Client",
+    "instance ID"
+  ],
+  "SoAd": [
+    "Map PDUs onto sockets",
+    "PduR,PDU",
+    "Resolve socket and remote endpoint",
+    "Socket data,TcpIp",
+    "remote address"
+  ],
+  "SwCluC": [
+    "Bridge software clusters",
+    "Cluster,Service access",
+    "Resolve configured cluster boundaries",
+    "Service request,Peer cluster",
+    "interface version"
+  ],
+  "SomeIpXf": [
+    "Serialize SOME/IP values",
+    "RTE,Typed arguments",
+    "Encode data according to serialization rules",
+    "Byte payload,Communication stack",
+    "length fields"
+  ],
+  "SomeIpTp": [
+    "Split large SOME/IP messages",
+    "Upper layer,Message",
+    "Handle segment offsets and reassembly",
+    "Segments,Lower layer",
+    "segment length"
+  ],
+  "Spi": [
+    "Exchange synchronous peripheral data",
+    "Sensor driver,Sequence",
+    "Schedule jobs and clock channel data",
+    "Received words,Client",
+    "clock phase"
+  ],
+  "StbM": [
+    "Maintain synchronized time bases",
+    "Time provider,Timestamp",
+    "Update time base and expose status",
+    "Global time,Client",
+    "synchronization loss"
+  ],
+  "TcpIp": [
+    "Offer IP networking",
+    "SoAd,Socket data",
+    "Process transport and network headers",
+    "IP packet,EthIf",
+    "address assignment"
+  ],
+  "Tm": [
+    "Measure elapsed time",
+    "Client,Timer reference",
+    "Calculate elapsed ticks",
+    "Interval,Client",
+    "timer rollover"
+  ],
+  "CanTSyn": [
+    "Synchronize clocks over CAN",
+    "CanIf,Sync frame",
+    "Process synchronization messages",
+    "Time update,StbM",
+    "domain ID"
+  ],
+  "EthTSyn": [
+    "Synchronize clocks over Ethernet",
+    "EthIf,Timestamped frame",
+    "Combine timestamps and path delay information",
+    "Time update,StbM",
+    "timestamp accuracy"
+  ],
+  "FrTSyn": [
+    "Synchronize clocks over FlexRay",
+    "FrIf,Sync data",
+    "Process time information",
+    "Time update,StbM",
+    "cycle offset"
+  ],
+  "Ttcan": [
+    "Drive time-triggered CAN",
+    "TtcanIf,Scheduled data",
+    "Use controller timing windows",
+    "Frame,Bus",
+    "reference timing"
+  ],
+  "TtcanIf": [
+    "Abstract time-triggered CAN",
+    "Upper layer,PDU",
+    "Map to time-triggered resources",
+    "Request,Ttcan",
+    "window mapping"
+  ],
+  "UdpNm": [
+    "Coordinate network activity over UDP",
+    "Nm,Network request",
+    "Exchange network-management datagrams",
+    "Network state,Nm",
+    "timeouts"
+  ],
+  "V2xBtp": [
+    "Deliver V2X data to transport ports",
+    "V2xFac,Message",
+    "Select transport port",
+    "Packet,V2xGn",
+    "port mapping"
+  ],
+  "V2xFac": [
+    "Prepare vehicle awareness data",
+    "Application,Vehicle state",
+    "Handle facilities messages",
+    "Awareness data,Transport",
+    "message validity"
+  ],
+  "V2xGn": [
+    "Route V2X packets geographically",
+    "V2xBtp,Packet",
+    "Apply geographic addressing",
+    "Network packet,Radio",
+    "location validity"
+  ],
+  "V2xM": [
+    "Coordinate V2X operation",
+    "Application,Mode request",
+    "Manage V2X parameters",
+    "Configuration,V2X stack",
+    "profile selection"
+  ],
+  "Wdg": [
+    "Operate watchdog hardware",
+    "WdgIf,Trigger condition",
+    "Manage hardware service window",
+    "Supervision,Watchdog",
+    "window violation"
+  ],
+  "WdgIf": [
+    "Abstract watchdog devices",
+    "WdgM,Device request",
+    "Select configured watchdog",
+    "Trigger condition,Wdg",
+    "device mapping"
+  ],
+  "WdgM": [
+    "Supervise software execution",
+    "Runnable,Checkpoint",
+    "Evaluate alive and timing supervision",
+    "Trigger permission,WdgIf",
+    "checkpoint frequency"
+  ],
+  "WEth": [
+    "Handle wireless Ethernet data",
+    "Upper layer,Link frame",
+    "Operate wireless controller",
+    "Packet,Radio",
+    "link availability"
+  ],
+  "WEthTrcv": [
+    "Control wireless Ethernet radio",
+    "Upper layer,Mode",
+    "Apply transceiver settings",
+    "Radio status,Controller",
+    "mode readiness"
+  ],
+  "Xcp": [
+    "Expose measurement and calibration services",
+    "Master,Protocol command",
+    "Process configured measurement access",
+    "Response or measurement,Master",
+    "A2L build mismatch"
+  ],
+  "Bfx": [
+    "Manipulate bit fields",
+    "Caller,Word",
+    "Apply bit operations",
+    "Updated word,Caller",
+    "bit numbering"
+  ],
+  "Bmc": [
+    "Support multicore coordination",
+    "Core,Shared data",
+    "Apply multicore support primitives",
+    "Coordinated access,Peer core",
+    "synchronization"
+  ],
+  "Crc": [
+    "Compute a data checksum",
+    "Caller,Bytes",
+    "Update remainder per selected polynomial",
+    "Checksum,Caller",
+    "initial and final XOR"
+  ],
+  "E2E": [
+    "Detect communication faults",
+    "RTE,Protected bytes",
+    "Validate CRC and counter according to profile",
+    "Check result,Consumer",
+    "Data ID mismatch"
+  ],
+  "EfX": [
+    "Compute extended fixed-point functions",
+    "Caller,Scaled argument",
+    "Evaluate numeric function",
+    "Result,Caller",
+    "numeric range"
+  ],
+  "Ifl": [
+    "Interpolate floating-point maps",
+    "Caller,Axis and table",
+    "Find interval and interpolate",
+    "Estimate,Caller",
+    "axis ordering"
+  ],
+  "Ifx": [
+    "Interpolate fixed-point maps",
+    "Caller,Scaled axis",
+    "Interpolate table values",
+    "Estimate,Caller",
+    "scaling"
+  ],
+  "Mfl": [
+    "Supply floating-point math",
+    "Caller,Operand",
+    "Evaluate math function",
+    "Result,Caller",
+    "domain errors"
+  ],
+  "Mfx": [
+    "Supply fixed-point math",
+    "Caller,Scaled operand",
+    "Evaluate fixed-point operation",
+    "Result,Caller",
+    "overflow"
+  ]
+}

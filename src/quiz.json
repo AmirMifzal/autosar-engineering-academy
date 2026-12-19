@@ -1,0 +1,36 @@
+[
+  [
+    "Which layer decides whether the lamp should turn on?",
+    ["Hardware", "Application SWC", "RTE"],
+    1,
+    "The application implements the control rule."
+  ],
+  [
+    "How does the SWC receive the switch state?",
+    ["Through the RTE", "By reading a pin directly", "Through the lamp driver"],
+    0,
+    "The RTE exposes an interface to the application."
+  ],
+  [
+    "Where is the logical lamp signal mapped to a channel in this lab?",
+    ["SWC", "RTE", "IoHwAb"],
+    2,
+    "I/O hardware abstraction hides the physical channel assignment."
+  ],
+  [
+    "Which module writes the digital output pin?",
+    ["RTE", "DIO in MCAL", "Application SWC"],
+    1,
+    "The digital I/O driver accesses the microcontroller pins."
+  ],
+  [
+    "The output request reaches IoHwAb but the channel is missing. What happens?",
+    [
+      "The SWC powers the lamp",
+      "The RTE writes the pin",
+      "The output write never occurs"
+    ],
+    2,
+    "Without a mapped channel the request stops before DIO."
+  ]
+]

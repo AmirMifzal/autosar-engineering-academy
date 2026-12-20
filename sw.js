@@ -1,5 +1,5 @@
 const prefix = "academy-" + self.registration.scope;
-const version = prefix + "c27db8d7676355c8";
+const version = prefix + "020c7d92e7ef3810";
 const assets = ["index.html","network.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"].map(
   (path) => new URL(path, self.registration.scope).href,
 );

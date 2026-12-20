@@ -1,3 +1,8 @@
+import {
+  loadProgress,
+  saveProgress,
+  validProgress,
+} from "./foundations/progress";
 import { create } from "zustand";
 import {
   advance,
@@ -221,8 +226,7 @@ export const useLab = create<Lab>((set, get) => ({
     save(key, v);
     set({ [key]: v });
   },
-  page:
-    typeof location !== "undefined" ? pageFromHash(location.hash) : 16,
+  page: typeof location !== "undefined" ? pageFromHash(location.hash) : 16,
   run: true,
   canRunning: false,
   speed: 1,
@@ -394,6 +398,7 @@ export function exportProgress() {
         version: 1,
         exportedAt: new Date().toISOString(),
         completed: st.completed,
+        foundations: loadProgress(),
         bookmarks: st.bookmarks,
         done: st.done,
         best: st.best,
@@ -415,7 +420,9 @@ export function importProgress(raw: string): string {
     const strList = (v: unknown): string[] | null =>
       Array.isArray(v)
         ? Array.from(
-            new Set<string>(v.filter((x): x is string => typeof x === "string")),
+            new Set<string>(
+              v.filter((x): x is string => typeof x === "string"),
+            ),
           )
         : null;
     const completed = strList(data.completed);
@@ -482,6 +489,8 @@ export function importProgress(raw: string): string {
       save("config", data.config);
       patch.c = data.config;
     }
+    if (Array.isArray(data.foundations))
+      saveProgress(validProgress(data.foundations));
     useLab.setState(patch);
     return "";
   } catch {

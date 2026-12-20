@@ -52,6 +52,7 @@ The application runs as an installable Progressive Web App and is deployed to Gi
 
 ## 📌 Features
 
+- **[Headlight control lab](https://amirmifzal.github.io/autosar-engineering-academy/#foundations)** — Switch modes without discarding the capture. Beginner covers the single-ECU path from a switch to a lamp. Advanced includes a teaching debugger, configurable board bindings, timing measurements, ARXML examples, nine fault cases and a separate assessment. The lab runs entirely in the browser. Its C-like operations, channel names, timing assumptions, current and XML fragments are illustrative. It never sends vehicle commands.
 - **Structured 12-Level Curriculum:** Guided study dashboard with course progression, scheduling, reference library, guides, quizzes, and foundational modules (`course.ts`, `schedule.ts`, `Study.tsx`, `Library.tsx`, `Config.tsx`, `guides.json`, `quiz.json`, `foundations/`).
 - **Interactive 3D Sedan Network Lab:** Mobile-friendly Three.js 3D vehicle viewer and dedicated standalone network lab (`Car.tsx`, `Vehicle.tsx`, `network/`, `network.html`) for inspecting ECU topology and tracing signals.
 - **Deterministic Simulation & Engineering Labs:** Interactive workbench powered by a deterministic engine (`engine.ts`, `bench.ts`), signal flows (`flows.ts`), oscilloscope view (`Scope.tsx`), instruments (`Instruments.tsx`), experiments (`Experiments.tsx`), engineering views (`Engineering.tsx`), feedback panel (`Feedback.tsx`), and hands-on workshops (`workshops.ts`) covering labs such as Virtual Vehicle, Lighting Control, and CAN monitoring.
@@ -123,6 +124,8 @@ The application runs as an installable Progressive Web App and is deployed to Gi
     │   ├── dashboard.mjs
     │   ├── engine.mjs
     │   ├── foundations.mjs
+    │   ├── headlight.mjs
+    │   ├── headlight-ui.mjs
     │   ├── models.test.mjs
     │   ├── network.mjs
     │   ├── obd-ble.mjs

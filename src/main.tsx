@@ -103,17 +103,44 @@ const names = pages.map((n, j) => (j === 0 ? "Lighting control" : n));
 function Foundations() {
   const frame = useRef<HTMLIFrameElement>(null);
   const light = useLab((state) => state.light);
+  const advanced = useLab((state) => state.advanced);
+  const observer = useRef<ResizeObserver | null>(null);
   function syncTheme() {
-    frame.current?.contentDocument?.documentElement.classList.toggle(
-      "light",
-      light,
-    );
+    const child = frame.current?.contentWindow;
+    if (!child) return;
+    child.document.documentElement.classList.toggle("light", light);
+    child.dispatchEvent(new CustomEvent("academy-mode", { detail: advanced }));
   }
-  useEffect(syncTheme, [light]);
+  function attach() {
+    const el = frame.current;
+    const root = el?.contentDocument?.getElementById("root");
+    if (!el || !root) return;
+    syncTheme();
+    observer.current?.disconnect();
+    observer.current = new ResizeObserver(() => {
+      el.style.height =
+        Math.ceil(root.getBoundingClientRect().height) + 1 + "px";
+    });
+    observer.current.observe(root);
+  }
+  useEffect(syncTheme, [light, advanced]);
+  useEffect(() => {
+    function change(event: Event) {
+      const value = (event as CustomEvent).detail;
+      if (typeof value !== "boolean") return;
+      useLab.getState().set({ advanced: value });
+      save("advanced", value);
+    }
+    window.addEventListener("foundation-mode", change);
+    return () => {
+      window.removeEventListener("foundation-mode", change);
+      observer.current?.disconnect();
+    };
+  }, []);
   return (
     <iframe
       ref={frame}
-      onLoad={syncTheme}
+      onLoad={attach}
       title="Single ECU training"
       srcDoc={old}
     />
@@ -517,7 +544,9 @@ function App() {
   const vehicleLab = [2, 4, 15].includes(page);
   const linked = vehicleLab && !!obdSource;
   const hideSim = page === 4 ? diagTab === "obd" : linked;
-  const displayName = isDiagObd ? "Diagnostics · Live OBD-II Input" : names[page];
+  const displayName = isDiagObd
+    ? "Diagnostics · Live OBD-II Input"
+    : names[page];
   useEffect(() => {
     if (!vehicleLab && obdSource)
       disconnect("OBD session closed on leaving vehicle labs.");
@@ -751,7 +780,7 @@ function App() {
           </button>
           <button
             className="level"
-            title="Toggle technical detail in lessons and modules"
+            title="Switch between Beginner and Advanced in Foundations, lessons and modules"
             onClick={() => {
               set({ advanced: !advanced });
               save("advanced", !advanced);
@@ -773,7 +802,7 @@ function App() {
           </button>
         </header>
         <main data-page={page}>
-          {page !== 16 && (
+          {page !== 16 && page !== 8 && (
             <div className="between heading">
               <h1>{displayName}</h1>
               {live && <Transport />}

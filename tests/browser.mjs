@@ -143,7 +143,10 @@ try {
       await item.getAttribute("title"),
     );
   }
-  await p.frameLocator("iframe").locator(".layer").first().waitFor();
+  const lab = p.frameLocator("iframe");
+  await lab.getByText("Headlight.c", { exact: false }).first().waitFor();
+  await lab.getByRole("button", { name: "Live trace", exact: true }).click();
+  await lab.locator(".layer").first().waitFor();
   assert.equal(err.length, 0);
   console.log(
     "19 mobile routes, seven missions, labs, quiz, progress, theme and search passed",

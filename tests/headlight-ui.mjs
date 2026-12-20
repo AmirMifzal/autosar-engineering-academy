@@ -25,10 +25,21 @@ try {
   await tap("Lab guide");
   await tap("Close guide");
   await tap("Step");
-  await p.locator("header button.level").tap();
+  const checkMode = async (name) => {
+    assert.equal(await p.locator("header button.level").count(), 0);
+    const modes = f.getByRole("group", { name: "Headlight learning mode" });
+    assert.equal(await modes.getByRole("button").count(), 2);
+    assert.equal(
+      await modes.locator('[aria-pressed="true"]').innerText(),
+      name,
+    );
+  };
+  await checkMode("Beginner");
+  await tap("Advanced");
+  await checkMode("Advanced");
   await see("Engineering practice");
   await see("Switch input goes HIGH");
-  await tap("Debugger");
+  await see("Headlight.c");
   await tap("Breakpoint line 3");
   await tap("Resume");
   await see("Breakpoint · IoHwAb input");
@@ -93,13 +104,18 @@ try {
   }
   await see("Assessment passed");
   await tap("Beginner");
+  await checkMode("Beginner");
+  await f.locator(".layer").first().waitFor();
   await tap("Debug");
   await f.locator(".layer").nth(2).tap();
   await tap("Restore DIO_03 & retest");
   await tap("1×");
   await see("Repair verified");
   await tap("Advanced");
+  await see("Headlight.c");
   await p.reload();
+  await see("Headlight.c");
+  await checkMode("Advanced");
   await see("Engineering practice");
   assert.equal(await f.locator(".progress b").innerText(), "100%");
   assert.deepEqual(errors, []);

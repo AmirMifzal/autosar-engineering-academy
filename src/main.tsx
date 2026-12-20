@@ -778,16 +778,18 @@ function App() {
             <span>Search academy</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <button
-            className="level"
-            title="Switch between Beginner and Advanced in Foundations, lessons and modules"
-            onClick={() => {
-              set({ advanced: !advanced });
-              save("advanced", !advanced);
-            }}
-          >
-            {advanced ? "Advanced" : "Beginner"}
-          </button>
+          {pageSlugs[page] !== "foundations" && (
+            <button
+              className="level"
+              title="Switch between Beginner and Advanced in Foundations, lessons and modules"
+              onClick={() => {
+                set({ advanced: !advanced });
+                save("advanced", !advanced);
+              }}
+            >
+              {advanced ? "Advanced" : "Beginner"}
+            </button>
+          )}
           <button
             className="icon themeSwitch"
             title="Toggle theme"

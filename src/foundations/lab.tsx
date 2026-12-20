@@ -419,6 +419,8 @@ function Events({ b, debug = false }: { b: Bench; debug?: boolean }) {
   );
 }
 
+const debuggerTool = 1;
+
 export function App() {
   const [advanced, mode] = useState(() => {
       try {
@@ -428,7 +430,7 @@ export function App() {
       }
     }),
     [tab, T] = useState(1),
-    [tool, U] = useState(0),
+    [tool, U] = useState(debuggerTool),
     [done, save] = useState(loadProgress);
   const [seen, S] = useState<number[]>([]),
     [pick, P] = useState(-1),
@@ -450,7 +452,7 @@ export function App() {
         setGuide(false);
         P(-1);
         T(1);
-        U(0);
+        U(debuggerTool);
         b.pause();
       }
     };
@@ -464,7 +466,7 @@ export function App() {
     b.pause();
     P(-1);
     T(1);
-    U(0);
+    U(debuggerTool);
     mode(next);
     setGuide(false);
     try {
@@ -541,7 +543,11 @@ export function App() {
           </label>
           <h1>Headlight control</h1>
         </div>
-        <div className="modes">
+        <div
+          className="modes"
+          role="group"
+          aria-label="Headlight learning mode"
+        >
           {["Beginner", "Advanced"].map((v, i) => (
             <button
               aria-pressed={advanced === !!i}
@@ -792,7 +798,7 @@ export function App() {
           )}
         </section>
       )}
-      {advanced && tool === 1 && (
+      {advanced && tool === debuggerTool && (
         <>
           <Controls b={b} advanced debuggerView clear={() => P(-1)} />
           <Debugger b={b} />

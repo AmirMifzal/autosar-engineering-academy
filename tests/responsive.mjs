@@ -33,6 +33,7 @@ try {
   await show("Bit packing and freshness");
   await dock("Modules");
   await tap("Com");
+  await tap("Open lesson", p.getByRole("dialog"));
   await show("Contract simulator");
   await lab("Lighting control");
   await tap("On");

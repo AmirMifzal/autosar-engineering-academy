@@ -1,3 +1,4 @@
+import { StackMap } from "./StackMap";
 import { Engineering, Swimlanes } from "./Engineering";
 import { useEffect, useState } from "react";
 import {
@@ -446,6 +447,7 @@ export function Catalogue({ apis = false }: { apis?: boolean }) {
   const [q, Q] = useState(""),
     [group, G] = useState(""),
     [pair, P] = useState<string[]>([]);
+  const [selection, select] = useState<[number, number]>([0, 0]);
   const { mod } = useLab();
   if (!apis && mod) return <Detail k={mod} key={mod} />;
   const filtered = rows.filter(
@@ -475,13 +477,19 @@ export function Catalogue({ apis = false }: { apis?: boolean }) {
               : "Search modules, layers or functions"
           }
           value={q}
-          onChange={(e) => Q(e.target.value)}
+          onChange={(e) => {
+            select([0, 0]);
+            Q(e.target.value);
+          }}
           className="grow"
         />
         <select
           aria-label="Software layer"
           value={group}
-          onChange={(e) => G(e.target.value)}
+          onChange={(e) => {
+            select([0, 0]);
+            G(e.target.value);
+          }}
         >
           <option value="">All layers</option>
           {Array.from(new Set(rows.map((x) => x[4])))
@@ -494,31 +502,17 @@ export function Catalogue({ apis = false }: { apis?: boolean }) {
       </div>
       {!apis ? (
         <>
-          <section className="pad">
-            <div className="between">
-              <b>Architecture explorer</b>
-              <Source href={list}>R21-11 inventory</Source>
-            </div>
-            {[
-              ["RTE", "Rte"],
-              ["Services", "Com PduR ComM Dcm Dem NvM BswM Os"],
-              ["Abstraction", "CanIf EthIf LinIf IoHwAb Fee"],
-              ["MCAL", "Can Eth Lin Dio Adc Mcu"],
-            ].map(([l, a], j) => (
-              <div className={"arch layer" + j} key={l}>
-                <b>{l}</b>
-                {a.split(" ").map((k) => (
-                  <button key={k} onClick={() => openModule(k)}>
-                    {k}
-                  </button>
-                ))}
-              </div>
-            ))}
-            <small>
-              Selected paths · Compare up to two entries below. LinTp shares the
-              LinIf document.
-            </small>
-          </section>
+          <StackMap
+            entries={filtered}
+            open={openModule}
+            selection={selection}
+            select={(value) => {
+              select(value);
+              Q("");
+              G("");
+            }}
+            source={list}
+          />
           {pair.length > 0 && (
             <section className="pad">
               <div className="between">

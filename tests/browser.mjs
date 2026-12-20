@@ -31,6 +31,7 @@ try {
   await btn("Complete & continue");
   await nav("Modules");
   await p.getByRole("button", { name: "Com", exact: true }).first().click();
+  await btn("Open lesson");
   await see("Contract simulator");
   await btn("Beginner");
   await see("Com_SendSignal");
